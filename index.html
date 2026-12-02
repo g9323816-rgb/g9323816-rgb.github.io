@@ -3,375 +3,307 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
-<title>পড়ার রুটিন</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b1220">
+<title>পড়ার রুটিন — অফলাইন</title>
 <style>
-:root{
-  --bg:#eef1ec; --surface:#ffffff; --surface2:#e6eae3; --ink:#182119; --muted:#5a6a5e; --line:#d7ded4;
-  --gk:#b3541e; --supp:#7a4b9e; --b1:#1e7a4f; --b2:#2563a8; --sah:#a8326e; --e1:#0e7c86; --eng:#8a6d1a;
-  --accent:#166b45; --accent-soft:#dcebe2; --danger:#b3372f; --timer:#123c2a;
-}
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#10140f; --surface:#1b211a; --surface2:#262e25; --ink:#e9ede6; --muted:#a3b3a4; --line:#333d33; --accent:#3fae77; --accent-soft:#22392c; --timer:#0d2b1d; }
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-size:16px;line-height:1.55}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px 72px}
-
-/* ---------- header band ---------- */
-header.top{padding:28px 0 6px}
-header.top h1{font-size:2rem;margin:0;font-weight:700;letter-spacing:-.01em}
-header.top .sub{color:var(--muted);margin:2px 0 0;font-size:.98rem}
-header.top .sub b{color:var(--ink)}
-.note{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--danger);border-radius:6px;padding:9px 14px;font-size:.87rem;color:var(--muted)}
-
-/* ---------- stat strip ---------- */
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:18px}
-@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
-.stat{background:var(--surface);padding:14px 16px}
-.stat .num{font-size:1.55rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
-.stat .lbl{color:var(--muted);font-size:.84rem;margin-top:1px}
-.bar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:9px}
-.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
-
-/* ---------- generic cards ---------- */
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
-h2.sec{font-size:1.12rem;margin:0}
-.grid2{display:grid;gap:14px;grid-template-columns:1fr;margin-top:14px}
-@media(min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
-.targets{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.target{flex:1 1 110px;background:var(--surface2);border-radius:8px;padding:10px 12px}
-.target b{display:block;font-size:1.2rem}
-.target span{font-size:.8rem;color:var(--muted)}
-.logrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:end}
-label.f{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--muted);flex:1 1 100px}
-input[type=number]{padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;min-height:42px;width:100%}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 15px;min-height:42px}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
-.path{font-size:.85rem;color:var(--muted)}
-
-/* ---------- timer ---------- */
-.timer-card{background:var(--timer);color:#eaf4ee;border-color:var(--timer)}
-.timer-card h2.sec{color:#fff}
-.timer-card .path{color:#a9c6b4}
-.clock{font-size:2.9rem;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums;line-height:1.1;margin:10px 0 4px;color:#fff}
-.timer-row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:10px}
-.timer-row label.f{color:#a9c6b4}
-select{padding:9px 10px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:rgba(255,255,255,.08);color:#fff;font:inherit;min-height:42px;width:100%}
-select option{color:#182119}
-button.tstart{background:#2f9e63;border-color:#2f9e63;color:#fff;font-weight:600}
-button.tstop{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
-button.tdone{background:#e8b13c;border-color:#e8b13c;color:#231a02;font-weight:600}
-button:disabled{opacity:.45;cursor:default}
-.timer-state{font-size:.88rem;color:#a9c6b4;margin-top:8px;min-height:1.3em}
-
-/* ---------- time split ---------- */
-.split-row{padding:9px 0;border-bottom:1px solid var(--line)}
-.split-row:last-child{border-bottom:none}
-.split-top{display:flex;justify-content:space-between;gap:10px;font-size:.93rem}
-.split-top .plan{color:var(--muted);font-size:.85rem;white-space:nowrap}
-.split-bar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:6px}
-.split-bar>i{display:block;height:100%;border-radius:99px;transition:width .3s}
-.sumrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.93rem}
-.sumrow:last-child{border-bottom:none}
-.sumrow .r{color:var(--muted);white-space:nowrap}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
-
-/* ---------- subject nav & sections ---------- */
-nav.subjects{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 4px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
-nav.subjects a{text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:.9rem;min-height:36px;display:inline-flex;align-items:center}
-section.subject{margin-top:20px}
-.subj-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.subj-head .meta{color:var(--muted);font-size:.88rem}
-.pill{display:inline-block;color:#fff;border-radius:6px;padding:3px 11px;font-size:.85rem;font-weight:600}
-.filters{display:flex;gap:6px;margin:12px 0 4px}
-.filters button{min-height:36px;padding:5px 13px;font-size:.88rem;border-radius:99px}
-.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-ul.topics{list-style:none;margin:8px 0 0;padding:0}
-ul.topics li{border-bottom:1px solid var(--line)}
-ul.topics li:last-child{border-bottom:none}
-label.topic{display:flex;gap:11px;align-items:flex-start;padding:10px 4px;cursor:pointer;min-height:44px}
-label.topic input{width:20px;height:20px;margin-top:3px;accent-color:var(--c,var(--accent));flex:none}
-label.topic .t{flex:1}
-label.topic .pg{color:var(--muted);font-size:.82rem;white-space:nowrap}
-li.done .t{color:var(--muted);text-decoration:line-through}
-.substep{margin:0 0 8px 35px}
-.substep label{display:flex;gap:9px;align-items:center;font-size:.9rem;color:var(--muted);cursor:pointer;padding:6px 4px;min-height:36px}
-.substep input{width:18px;height:18px;accent-color:var(--supp)}
-.group{font-weight:600;margin:16px 0 2px;font-size:.98rem}
-footer{margin-top:40px;color:var(--muted);font-size:.85rem;text-align:center}
+:root{--bg:#0b1220;--card:#131c2e;--card2:#0f1727;--line:#22304a;--txt:#e8eef7;--mut:#93a4bd;--acc:#38bdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;padding:14px 12px 40px;max-width:760px;margin:0 auto}
+h1{font-size:24px;font-weight:800}
+h2{font-size:16px;font-weight:700;margin-bottom:8px}
+.sub{color:var(--mut);font-size:13px;margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1}
+.bar{height:10px;background:#0a0f1c;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;border-radius:99px}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;border:1px solid var(--line);color:var(--mut)}
+.big{font-size:26px;font-weight:800}
+.mut{color:var(--mut);font-size:13px}
+button{background:#1c2a44;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:14px;font-family:inherit;cursor:pointer}
+button:active{transform:scale(.97)}
+button.primary{background:#0369a1;border-color:#0284c7}
+input[type=number],input[type=date]{background:#0a0f1c;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:8px 10px;font-size:15px;font-family:inherit;width:90px}
+input[type=date]{width:auto}
+.topic{display:flex;align-items:flex-start;gap:10px;padding:9px 2px;border-bottom:1px solid #1b2740}
+.topic:last-child{border-bottom:none}
+.topic input{width:21px;height:21px;margin-top:2px;accent-color:#22c55e;flex:none}
+.topic .nm{flex:1;font-size:15px;line-height:1.35}
+.topic.done .nm{color:var(--mut);text-decoration:line-through}
+.pg{color:var(--mut);font-size:12px;white-space:nowrap;padding-top:3px}
+.gtitle{font-size:13px;color:var(--mut);margin:12px 0 2px;font-weight:700}
+details.subj{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+details.subj>summary{list-style:none;cursor:pointer;padding:13px 14px;border-left:5px solid #888}
+details.subj>summary::-webkit-details-marker{display:none}
+.sbody{padding:2px 14px 12px}
+.filters{display:flex;gap:6px;margin:8px 0 2px}
+.filters button{padding:5px 11px;font-size:12.5px;border-radius:99px}
+.filters button.on{background:#0369a1;border-color:#0284c7}
+.dual{display:flex;gap:12px;font-size:12.5px;color:var(--mut)}
+.dual label{display:flex;gap:5px;align-items:center}
+.dual input{width:18px;height:18px;accent-color:#22c55e}
+.splitrow{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:13.5px}
+.splitrow .dot{width:10px;height:10px;border-radius:3px;flex:none}
+.splitbar{display:flex;height:12px;border-radius:99px;overflow:hidden;border:1px solid var(--line);margin-top:9px}
+.splitbar>i{display:block;height:100%}
+.days{display:flex;gap:5px;align-items:flex-end;height:64px;margin-top:10px}
+.days .d{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--mut)}
+.days .d i{display:block;width:100%;border-radius:5px 5px 0 0;background:#0369a1;min-height:3px}
+.today-item{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #1b2740;font-size:14.5px}
+.today-item:last-child{border-bottom:none}
+.today-item input{width:20px;height:20px;accent-color:#22c55e;margin-top:1px;flex:none}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;color:#fff;flex:none;margin-top:1px}
+.timer-big{font-size:40px;font-weight:800;letter-spacing:1px;text-align:center;margin:6px 0}
 .hidden{display:none}
+.foot{color:var(--mut);font-size:12px;text-align:center;margin-top:18px;line-height:1.6}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <h1>পড়ার রুটিন</h1>
-    <p class="sub">ভর্তি প্রস্তুতি (মানবিক) · HSC 2026 সিলেবাস · শেষ তারিখ <b>১৯ মার্চ ২০২৭</b></p>
-    <div class="note">এটি link version — এখানে টিক, লগ আর টাইমারের হিসাব সেভ থাকে না, পেজ বন্ধ করলে মুছে যাবে। হিসাব রাখতে মূল app ব্যবহার করো।</div>
-  </header>
-
-  <div class="stats">
-    <div class="stat"><div class="num" id="stDays">–</div><div class="lbl">দিন বাকি (১৯ মার্চ পর্যন্ত)</div></div>
-    <div class="stat"><div class="num" id="stPages">০ / ৩৫৭০</div><div class="lbl">পৃষ্ঠা শেষ</div><div class="bar"><i id="stPagesBar" style="width:0%"></i></div></div>
-    <div class="stat"><div class="num" id="stTopics">০ / ০</div><div class="lbl">টপিক শেষ</div><div class="bar"><i id="stTopicsBar" style="width:0%"></i></div></div>
-    <div class="stat"><div class="num" id="stPct">০%</div><div class="lbl">মোট অগ্রগতি</div><div class="bar"><i id="stPctBar" style="width:0%"></i></div></div>
-  </div>
-
-  <div class="grid2">
-    <div class="card timer-card">
-      <h2 class="sec">Study Timer</h2>
-      <p class="path">বিষয় বেছে টাইমার চালিয়ে পড়তে বসো — থামিয়ে “যোগ করো” চাপলেই সময়টা ওই বিষয়ের আজকের হিসাবে যোগ হবে।</p>
-      <div class="clock" id="clock">০০:০০:০০</div>
-      <div class="timer-row">
-        <label class="f">কোন বিষয় পড়ছো?<select id="timerSubj"></select></label>
+<header>
+  <h1>পড়ার রুটিন</h1>
+  <div class="sub">ভর্তি প্রস্তুতি (মানবিক) · HSC 2026 সিলেবাস · অফলাইন version — সব হিসাব এই ফোনেই সেভ থাকে</div>
+  <div class="card">
+    <div class="row">
+      <div class="grow">
+        <div class="big" id="daysLeft">—</div>
+        <div class="mut">দিন বাকি · শেষ তারিখ <span id="dlText"></span></div>
       </div>
-      <div class="timer-row">
-        <button class="tstart" id="btnStart" type="button">শুরু করো</button>
-        <button class="tstop" id="btnPause" type="button" disabled>বিরতি</button>
-        <button class="tdone" id="btnDone" type="button" disabled>শেষ — হিসাবে যোগ করো</button>
+      <div style="text-align:right">
+        <div class="big" id="totPct">০%</div>
+        <div class="mut">মোট অগ্রগতি</div>
       </div>
-      <div class="timer-state" id="timerState">টাইমার বন্ধ আছে।</div>
     </div>
-
-    <div class="card">
-      <h2 class="sec">দিনের ৬ ঘণ্টা — কোন বিষয়ে কতক্ষণ</h2>
-      <p class="path" style="margin:6px 0 4px">পরিকল্পনা: প্রতিটা বিষয়ের পৃষ্ঠা অনুযায়ী ৩৬০ মিনিট ভাগ করা। বার = আজ টাইমারে ওই বিষয়ে কতক্ষণ পড়া হলো।</p>
-      <div id="splitList"></div>
-      <p class="path" id="splitTotal" style="margin-top:10px"></p>
+    <div class="bar" style="margin-top:10px"><i id="totBar" style="background:var(--acc);width:0%"></i></div>
+    <div class="row" style="margin-top:10px">
+      <span class="chip" id="pgChip">০ / ০ পৃষ্ঠা</span>
+      <span class="chip" id="tpChip">০ / ০ টপিক</span>
+      <span class="grow"></span>
+      <label class="mut">শেষ তারিখ <input type="date" id="dlInput"></label>
     </div>
   </div>
+</header>
 
-  <div class="grid2">
-    <div class="card">
-      <h2 class="sec">আজকের লক্ষ্য</h2>
-      <div class="targets">
-        <div class="target"><b id="dailyPages">৩৪ পৃষ্ঠা</b><span>প্রতিদিন পড়া</span></div>
-        <div class="target"><b>৬ ঘণ্টা</b><span>মোট পড়ার সময়</span></div>
-        <div class="target"><b>১৫ মিনিট</b><span>Nirvor ভিডিও ক্লাস</span></div>
-      </div>
-      <div class="bar" style="margin-top:14px"><i id="todayTimeBar" style="width:0%"></i></div>
-      <p class="path" id="todayTimeTxt" style="margin-top:6px">আজ এখনো সময় লগ হয়নি — লক্ষ্য ৬ ঘণ্টা।</p>
-      <div class="logrow">
-        <label class="f">আজ পড়েছি (পৃষ্ঠা)<input type="number" id="logPages" min="0" value="0"></label>
-        <label class="f">সময় (ঘণ্টা)<input type="number" id="logHours" min="0" step="0.5" value="0"></label>
-        <button class="primary" id="logBtn" type="button">যোগ করো</button>
-      </div>
-      <p class="path" id="logMsg" style="margin-top:8px">আজ এখনো কিছু লগ হয়নি।</p>
-    </div>
-    <div class="card">
-      <h2 class="sec">বিষয় ধরে হিসাব</h2>
-      <div id="summaryList" style="margin-top:6px"></div>
-    </div>
+<section class="card" id="todayCard">
+  <h2>আজকের পড়া — কোন কোন টপিক</h2>
+  <div class="mut" id="todayInfo"></div>
+  <div id="todayList"></div>
+</section>
+
+<section class="card">
+  <h2>Study Timer</h2>
+  <div class="timer-big" id="timerText">০০:০০:০০</div>
+  <div class="row" style="justify-content:center;flex-wrap:wrap">
+    <select id="timerSubj" style="background:#0a0f1c;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:8px;font-family:inherit;font-size:14px;max-width:170px"></select>
+    <button class="primary" id="tStart">শুরু</button>
+    <button id="tPause">বিরতি</button>
+    <button id="tStop">শেষ করে লগ করো</button>
   </div>
+</section>
 
-  <nav class="subjects" id="subjNav"></nav>
-  <div id="subjects"></div>
+<section class="card">
+  <h2>আজকের লগ</h2>
+  <div class="row" style="flex-wrap:wrap">
+    <label class="mut">পৃষ্ঠা <input type="number" id="logPages" min="0" inputmode="numeric"></label>
+    <label class="mut">সময় (মিনিট) <input type="number" id="logMins" min="0" inputmode="numeric"></label>
+    <button class="primary" id="logSave">সেভ</button>
+    <span class="mut" id="logToday"></span>
+  </div>
+  <div class="days" id="weekChart"></div>
+  <div class="mut" style="margin-top:6px">লক্ষ্য: দিনে ৬ ঘণ্টা · <span id="paceText"></span></div>
+</section>
 
-  <footer>মোট ৩৫৭০ পৃষ্ঠা · GK ৮০০ + Supplement ২০০ + বাংলা ১ম ৬০০ + বাংলা ২য় ৫৯৬ + বাংলা সাহিত্য ১৫২ + ইংরেজি ১ম ২০০ + Master English ১০২২</footer>
-</div>
+<section class="card">
+  <h2>দিনের ৬ ঘণ্টা — কোন বিষয়ে কতক্ষণ</h2>
+  <div class="splitbar" id="splitBar"></div>
+  <div id="splitList"></div>
+</section>
+
+<main id="subjects"></main>
+
+<div class="foot">টিক দিলেই সেভ হয়ে যায় — ইন্টারনেট লাগবে না।<br>বাংলা ২য় ও English একদম বেসিক থেকে সাজানো।</div>
 
 <script>
-var BN="০১২৩৪৫৬৭৮৯";
-function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN[+d]})}
-function pad2(n){return (n<10?"0":"")+n}
-function fmtClock(sec){var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return bn(pad2(h))+":"+bn(pad2(m))+":"+bn(pad2(s))}
-function fmtMin(min){min=Math.round(min);if(min<=0)return "০ মিনিট";var h=Math.floor(min/60),m=min%60;if(h&&m)return bn(h)+" ঘণ্টা "+bn(m)+" মিনিট";if(h)return bn(h)+" ঘণ্টা";return bn(m)+" মিনিট"}
+const DATA = {"subjects": [{"id": "gk", "name": "সাধারণ জ্ঞান (জোবায়ের'স GK)", "color": "#1d4ed8", "total": 800, "groups": [{"title": "বাংলাদেশ বিষয়াবলি", "topics": [{"n": "বাংলাদেশ পরিচিতি", "p": 5, "s": 17}, {"n": "প্রাচীন বাংলার ইতিহাস", "p": 16, "s": 6}, {"n": "ইসলামের আবির্ভাব ও মুঘল আমল", "p": 20, "s": 6}, {"n": "ইংরেজ শাসন ও আন্দোলন", "p": 24, "s": 6}, {"n": "পাকিস্তান আমল", "p": 28, "s": 8}, {"n": "মহান মুক্তিযুদ্ধ", "p": 33, "s": 19}, {"n": "জাতীয় বিষয়াবলি ও দিবস", "p": 45, "s": 8}, {"n": "সংবিধান ও প্রশাসন", "p": 50, "s": 19}, {"n": "শিক্ষা ও চিকিৎসা", "p": 62, "s": 8}, {"n": "আবহাওয়া, নদ-নদী ও দ্বীপ", "p": 67, "s": 9}, {"n": "সম্পদ, শিল্প ও অর্থনীতি", "p": 73, "s": 17}, {"n": "ভাস্কর্য ও দর্শনীয় স্থান", "p": 84, "s": 9}, {"n": "শিল্পী, সাহিত্য ও চলচ্চিত্র", "p": 90, "s": 8}, {"n": "গণমাধ্যম, প্রতিরক্ষা ও পরিবহন", "p": 95, "s": 6}, {"n": "খেলাধুলা", "p": 99, "s": 3}]}, {"title": "আন্তর্জাতিক বিষয়াবলি", "topics": [{"n": "পৃথিবী পরিচিতি", "p": 434, "s": 54}, {"n": "এশিয়া মহাদেশ", "p": 469, "s": 85}, {"n": "ইউরোপ মহাদেশ", "p": 524, "s": 56}, {"n": "আফ্রিকা মহাদেশ", "p": 560, "s": 20}, {"n": "আমেরিকা ও ওশেনিয়া", "p": 573, "s": 39}, {"n": "অঞ্চল পরিচিতি ও প্রাচীন সভ্যতা", "p": 598, "s": 33}, {"n": "বিপ্লব, যুদ্ধ ও চুক্তি", "p": 619, "s": 51}, {"n": "বিশ্বযুদ্ধ ও জাতিসংঘ", "p": 652, "s": 60}, {"n": "আন্তর্জাতিক সংস্থাসমূহ", "p": 691, "s": 56}, {"n": "বিখ্যাত ব্যক্তিত্ব, গ্রন্থ ও উক্তি", "p": 727, "s": 29}, {"n": "প্রণালি, নদ-নদী, দ্বীপ ও মরুভূমি", "p": 746, "s": 37}, {"n": "সীমারেখা, দিবস ও বিমান সংস্থা", "p": 770, "s": 31}, {"n": "উপজাতি, নারী ও প্রথম/জনক", "p": 790, "s": 31}, {"n": "পুরস্কার, সংবাদ সংস্থা ও খেলাধুলা", "p": 810, "s": 33}, {"n": "মৌলিক বিষয়াবলি", "p": 831, "s": 36}]}]}, {"id": "supp", "name": "GK Supplement (Practice)", "color": "#7c3aed", "total": 200, "groups": [{"title": "Chapter ধরে MCQ practice", "topics": [{"n": "Chapter 1 practice — বাংলাদেশ পরিচিতি", "p": null, "s": 7}, {"n": "Chapter 2 practice — প্রাচীন বাংলার ইতিহাস", "p": null, "s": 7}, {"n": "Chapter 3 practice — ইসলামের আবির্ভাব ও মুঘল আমল", "p": null, "s": 7}, {"n": "Chapter 4 practice — ইংরেজ শাসন ও আন্দোলন", "p": null, "s": 7}, {"n": "Chapter 5 practice — পাকিস্তান আমল", "p": null, "s": 7}, {"n": "Chapter 6 practice — মহান মুক্তিযুদ্ধ", "p": null, "s": 7}, {"n": "Chapter 7 practice — জাতীয় বিষয়াবলি ও দিবস", "p": null, "s": 7}, {"n": "Chapter 8 practice — সংবিধান ও প্রশাসন", "p": null, "s": 7}, {"n": "Chapter 9 practice — শিক্ষা ও চিকিৎসা", "p": null, "s": 7}, {"n": "Chapter 10 practice — আবহাওয়া, নদ-নদী ও দ্বীপ", "p": null, "s": 7}, {"n": "Chapter 11 practice — সম্পদ, শিল্প ও অর্থনীতি", "p": null, "s": 7}, {"n": "Chapter 12 practice — ভাস্কর্য ও দর্শনীয় স্থান", "p": null, "s": 7}, {"n": "Chapter 13 practice — শিল্পী, সাহিত্য ও চলচ্চিত্র", "p": null, "s": 7}, {"n": "Chapter 14 practice — গণমাধ্যম, প্রতিরক্ষা ও পরিবহন", "p": null, "s": 7}, {"n": "Chapter 15 practice — খেলাধুলা", "p": null, "s": 7}, {"n": "Chapter 16 practice — পৃথিবী পরিচিতি", "p": null, "s": 7}, {"n": "Chapter 17 practice — এশিয়া মহাদেশ", "p": null, "s": 7}, {"n": "Chapter 18 practice — ইউরোপ মহাদেশ", "p": null, "s": 7}, {"n": "Chapter 19 practice — আফ্রিকা মহাদেশ", "p": null, "s": 7}, {"n": "Chapter 20 practice — আমেরিকা ও ওশেনিয়া", "p": null, "s": 7}, {"n": "Chapter 21 practice — অঞ্চল পরিচিতি ও প্রাচীন সভ্যতা", "p": null, "s": 6}, {"n": "Chapter 22 practice — বিপ্লব, যুদ্ধ ও চুক্তি", "p": null, "s": 6}, {"n": "Chapter 23 practice — বিশ্বযুদ্ধ ও জাতিসংঘ", "p": null, "s": 6}, {"n": "Chapter 24 practice — আন্তর্জাতিক সংস্থাসমূহ", "p": null, "s": 6}, {"n": "Chapter 25 practice — বিখ্যাত ব্যক্তিত্ব, গ্রন্থ ও উক্তি", "p": null, "s": 6}, {"n": "Chapter 26 practice — প্রণালি, নদ-নদী, দ্বীপ ও মরুভূমি", "p": null, "s": 6}, {"n": "Chapter 27 practice — সীমারেখা, দিবস ও বিমান সংস্থা", "p": null, "s": 6}, {"n": "Chapter 28 practice — উপজাতি, নারী ও প্রথম/জনক", "p": null, "s": 6}, {"n": "Chapter 29 practice — পুরস্কার, সংবাদ সংস্থা ও খেলাধুলা", "p": null, "s": 6}, {"n": "Chapter 30 practice — মৌলিক বিষয়াবলি", "p": null, "s": 6}]}]}, {"id": "b1", "name": "বাংলা ১ম পত্র", "color": "#059669", "total": 600, "groups": [{"title": "সাহিত্যপাঠ — গদ্য (HSC 2026 সিলেবাস)", "topics": [{"n": "বাংলার নব্য লেখকদিগের প্রতি নিবেদন — বঙ্কিমচন্দ্র", "p": 15, "s": 7}, {"n": "অপরিচিতা — রবীন্দ্রনাথ", "p": 26, "s": 9}, {"n": "সাহিত্যে খেলা — প্রমথ চৌধুরী", "p": 40, "s": 5}, {"n": "বিলাসী — শরৎচন্দ্র", "p": 47, "s": 9}, {"n": "অর্ধাঙ্গী — রোকেয়া", "p": 61, "s": 16}, {"n": "যৌবনের গান — নজরুল", "p": 85, "s": 7}, {"n": "জীবন ও বৃক্ষ — মোতাহের হোসেন চৌধুরী", "p": 96, "s": 5}, {"n": "গন্তব্য কাবুল — সৈয়দ মুজতবা আলী", "p": 104, "s": 7}, {"n": "মাসি-পিসি — মানিক বন্দ্যোপাধ্যায়", "p": 114, "s": 36}, {"n": "কপিলদাস মুর্মুর শেষ কাজ — শওকত আলী", "p": 168, "s": 12}, {"n": "রেইনকোট — আখতারুজ্জামান ইলিয়াস", "p": 186, "s": 5}, {"n": "নেকলেস — মোপাসাঁ", "p": 194, "s": 14}]}, {"title": "সাহিত্যপাঠ — কবিতা (HSC 2026 সিলেবাস)", "topics": [{"n": "ঋতু বর্ণন — আলাওল", "p": 220, "s": 5}, {"n": "বিভীষণের প্রতি মেঘনাদ — মধুসূদন", "p": 227, "s": 14}, {"n": "সোনার তরী — রবীন্দ্রনাথ", "p": 248, "s": 8}, {"n": "বিদ্রোহী — নজরুল", "p": 260, "s": 7}, {"n": "সুচেতনা — জীবনানন্দ", "p": 270, "s": 3}, {"n": "প্রতিদান — জসীমউদ্দীন", "p": 274, "s": 2}, {"n": "তাহারেই পড়ে মনে — সুফিয়া কামাল", "p": 277, "s": 8}, {"n": "পদ্মা — ফররুখ আহমদ", "p": 289, "s": 5}, {"n": "আঠারো বছর বয়স — সুকান্ত", "p": 296, "s": 3}, {"n": "ফেব্রুয়ারি ১৯৬৯ — শামসুর রাহমান", "p": 300, "s": 9}, {"n": "আমি কিংবদন্তির কথা বলছি — আবু জাফর ওবায়দুল্লাহ", "p": 314, "s": 9}, {"n": "প্রত্যাবর্তনের লজ্জা — আল মাহমুদ", "p": 328, "s": 11}]}, {"title": "অভিযাত্রী — সাহিত্য অংশ", "topics": [{"n": "মূলবাণী বা মর্মবাণী", "p": 314, "s": 1}, {"n": "রচনা-কবিতার উদ্দেশ্য", "p": 315, "s": 1}, {"n": "ছন্দ ও অলংকার", "p": 317, "s": 2}, {"n": "চরিত্রাবলি ও কোন শব্দ কত বার", "p": 320, "s": 1}, {"n": "প্রথম ও শেষ লাইন", "p": 322, "s": 1}, {"n": "মিলকরণ", "p": 324, "s": 1}, {"n": "শব্দার্থ ও টীকা", "p": 326, "s": 7}, {"n": "শব্দের বাক্যগঠন", "p": 336, "s": 277}, {"n": "লেখক ও কবি পরিচিতি", "p": 755, "s": 3}]}, {"title": "অভিযাত্রী — সাহিত্যের ইতিহাস ও লিখিত", "topics": [{"n": "বাংলা সাহিত্যের ইতিহাস", "p": 744, "s": 3}, {"n": "আদি যুগ", "p": 748, "s": 4}, {"n": "চর্যাপদ", "p": 754, "s": 1}, {"n": "মধ্য যুগ", "p": 756, "s": 6}, {"n": "শ্রীকৃষ্ণকীর্তন", "p": 765, "s": 1}, {"n": "লোকসাহিত্য", "p": 766, "s": 3}, {"n": "আধুনিক যুগ", "p": 770, "s": 2}, {"n": "উপন্যাস", "p": 773, "s": 5}, {"n": "নাটক", "p": 780, "s": 2}, {"n": "প্রবন্ধ, রম্যরচনা ও ভ্রমণকাহিনি", "p": 783, "s": 7}, {"n": "কাব্যগ্রন্থ", "p": 793, "s": 1}, {"n": "ছোটগল্প", "p": 794, "s": 1}, {"n": "কবিদের উপাধি", "p": 795, "s": 1}, {"n": "কবিদের প্রকৃত নাম ও ছদ্মনাম", "p": 796, "s": 1}, {"n": "মুক্তিযুদ্ধভিত্তিক গ্রন্থ ও চলচ্চিত্র", "p": 797, "s": 1}, {"n": "ভাষা আন্দোলনভিত্তিক গ্রন্থ ও চলচ্চিত্র", "p": 798, "s": 1}, {"n": "পত্রিকা, সাময়িকী ও সম্পাদক", "p": 799, "s": 1}, {"n": "সাহিত্যিকদের বিখ্যাত উক্তি", "p": 800, "s": 34}, {"n": "সারাংশ ও সারমর্ম (লিখিত)", "p": 852, "s": 7}, {"n": "অনুচ্ছেদ ও সংক্ষিপ্ত রচনা (লিখিত)", "p": 863, "s": 6}, {"n": "ভাব-সম্প্রসারণ (লিখিত)", "p": 872, "s": 5}]}]}, {"id": "b2", "name": "বাংলা ২য় পত্র (ব্যাকরণ — বেসিক থেকে)", "color": "#d97706", "total": 596, "groups": [{"title": "অভিযাত্রী — বাংলা ব্যাকরণ", "topics": [{"n": "ভাষা ও বাংলা ভাষা", "p": 3, "s": 4}, {"n": "বাংলা ভাষার রীতি ও বিভাজন", "p": 5, "s": 15}, {"n": "বাংলা লিপি", "p": 13, "s": 2}, {"n": "বাংলা ব্যাকরণ ও এর আলোচ্য বিষয়", "p": 14, "s": 15}, {"n": "বাগ্‌যন্ত্র", "p": 22, "s": 2}, {"n": "ধ্বনি প্রকরণ", "p": 23, "s": 30}, {"n": "বর্ণের উচ্চারণ", "p": 39, "s": 11}, {"n": "ধ্বনি পরিবর্তন", "p": 45, "s": 17}, {"n": "ণ-ত্ব ও ষ-ত্ব বিধান", "p": 54, "s": 8}, {"n": "সন্ধি", "p": 58, "s": 26}, {"n": "শব্দ সম্ভার", "p": 72, "s": 32}, {"n": "নর ও নারীবাচক শব্দ", "p": 89, "s": 9}, {"n": "সংখ্যাবাচক শব্দ", "p": 94, "s": 6}, {"n": "শব্দ দ্বিত্ব", "p": 97, "s": 9}, {"n": "বচন", "p": 102, "s": 11}, {"n": "নির্দেশক", "p": 108, "s": 4}, {"n": "উপসর্গ", "p": 110, "s": 11}, {"n": "সমাস", "p": 116, "s": 19}, {"n": "ধাতু", "p": 126, "s": 19}, {"n": "প্রকৃতি ও প্রত্যয়", "p": 136, "s": 36}, {"n": "শব্দ ও পদের গঠন", "p": 155, "s": 11}, {"n": "পদ প্রকরণ", "p": 161, "s": 23}, {"n": "বিশ্যেষ্য (বিশেষ্য)", "p": 173, "s": 19}, {"n": "বিশেষণ", "p": 183, "s": 9}, {"n": "সর্বনাম", "p": 188, "s": 4}, {"n": "অব্যয়", "p": 190, "s": 9}, {"n": "ক্রিয়াপদ", "p": 195, "s": 9}, {"n": "ক্রিয়া বিশেষণ", "p": 200, "s": 2}, {"n": "অনুসর্গ", "p": 201, "s": 4}, {"n": "যোজক", "p": 203, "s": 2}, {"n": "আবেগ", "p": 204, "s": 2}, {"n": "পদ পরিবর্তন", "p": 205, "s": 8}, {"n": "ক্রিয়ার কাল", "p": 209, "s": 11}, {"n": "ক্রিয়ার ভাব", "p": 215, "s": 4}, {"n": "পুরুষ", "p": 217, "s": 2}, {"n": "কারক ও বিভক্তি", "p": 218, "s": 43}, {"n": "বাক্য প্রকরণ", "p": 241, "s": 4}, {"n": "বাক্যের অংশ ও শ্রেণিবিভাগ", "p": 243, "s": 9}, {"n": "উদ্দেশ্য ও বিধেয়", "p": 248, "s": 2}, {"n": "বাক্য রূপান্তর", "p": 249, "s": 24}, {"n": "বাচ্য", "p": 262, "s": 8}, {"n": "যতি চিহ্ন", "p": 266, "s": 11}, {"n": "উক্তি", "p": 272, "s": 2}, {"n": "বাগধারা", "p": 273, "s": 4}, {"n": "বানান ও বাক্যগঠন: প্রয়োগ-অপপ্রয়োগ", "p": 275, "s": 66}, {"n": "অভিধান", "p": 310, "s": 4}, {"n": "বাংলা একাডেমি", "p": 312, "s": 15}]}]}, {"id": "sah", "name": "বাংলা সাহিত্য (সহপাঠ)", "color": "#dc2626", "total": 152, "groups": [{"title": "নাটক ও উপন্যাস", "topics": [{"n": "সিরাজউদ্দৌলা (নাটক) — সিকান্দার আবু জাফর", "p": 1, "s": 64}, {"n": "লালসালু (উপন্যাস) — সৈয়দ ওয়ালীউল্লাহ", "p": 63, "s": 88}]}]}, {"id": "e1", "name": "ইংরেজি ১ম পত্র (English for Today)", "color": "#0891b2", "total": 200, "groups": [{"title": "Unit 1: People or Institutions Making History", "topics": [{"n": "The Unforgettable History", "p": 1, "s": 1}, {"n": "Nelson Mandela", "p": 8, "s": 1}, {"n": "Two Women", "p": 13, "s": 28}]}, {"title": "Unit 2: Education and Life", "topics": [{"n": "Why Education", "p": 18, "s": 1}, {"n": "The Parrot's Tale", "p": 23, "s": 1}, {"n": "Civic Engagement", "p": 29, "s": 1}, {"n": "A Warrior of Light", "p": 34, "s": 25}]}, {"title": "Unit 3: Dreams", "topics": [{"n": "What is a Dream?", "p": 37, "s": 1}, {"n": "Dream Poems", "p": 42, "s": 1}, {"n": "I Have a Dream", "p": 45, "s": 24}]}, {"title": "Unit 4: Youthful Achievers", "topics": [{"n": "Sheikh Kamal: Life of an Achiever", "p": 49, "s": 1}, {"n": "Affectionate, Lively and Always Smiling Sheikh Kamal", "p": 51, "s": 1}, {"n": "Brojen Das", "p": 55, "s": 1}, {"n": "Scaling a Mountain Peak", "p": 59, "s": 1}, {"n": "The Unbeaten Girls", "p": 62, "s": 21}]}, {"title": "Unit 5: Relationships", "topics": [{"n": "Family Relationship", "p": 67, "s": 1}, {"n": "Love and Friendship", "p": 70, "s": 1}, {"n": "A Mother in Mannville", "p": 73, "s": 20}]}, {"title": "Unit 6: Adolescence", "topics": [{"n": "The Storm and Stress of Adolescence", "p": 84, "s": 1}, {"n": "Adolescence and Some Problems in Bangladesh", "p": 88, "s": 1}, {"n": "Why Does a Child Hate School?", "p": 93, "s": 1}, {"n": "The Story of Shilpi", "p": 96, "s": 1}, {"n": "Say 'No' to Bullying", "p": 101, "s": 16}]}, {"title": "Unit 7: Lifestyle", "topics": [{"n": "Manners around the World", "p": 108, "s": 1}, {"n": "Etiquette Netiquette", "p": 115, "s": 1}, {"n": "Food Trends", "p": 118, "s": 1}, {"n": "Fitness", "p": 122, "s": 1}, {"n": "Spending", "p": 126, "s": 12}]}, {"title": "Unit 8: Human Rights", "topics": [{"n": "Are We Aware of These Rights? I", "p": 129, "s": 1}, {"n": "Are We Aware of These Rights? II", "p": 132, "s": 1}, {"n": "Rights to Health and Education", "p": 135, "s": 1}, {"n": "Amerigo, a Street Child", "p": 137, "s": 10}]}, {"title": "Unit 9: Peace and Conflict", "topics": [{"n": "Conflicts: Causes and Types", "p": 140, "s": 1}, {"n": "Cruelties of Conflict", "p": 145, "s": 1}, {"n": "The Old Man at the Bridge", "p": 149, "s": 9}]}, {"title": "Unit 10: Environment and Nature", "topics": [{"n": "Water, Water Everywhere", "p": 154, "s": 1}, {"n": "The Hakaluki Haor", "p": 157, "s": 1}, {"n": "The Lake Isle of Innisfree", "p": 161, "s": 1}, {"n": "A Minor Bird", "p": 163, "s": 1}, {"n": "The Tyger", "p": 165, "s": 6}]}, {"title": "Unit 11: Tours and Travels", "topics": [{"n": "Travelling to a Village in Bangladesh", "p": 168, "s": 1}, {"n": "Arriving in the Orient", "p": 172, "s": 1}, {"n": "Ecotourism", "p": 176, "s": 5}]}, {"title": "Unit 12: Art and Craft", "topics": [{"n": "What is Beauty?", "p": 183, "s": 1}, {"n": "Folk Music", "p": 186, "s": 1}, {"n": "Our Art & Craft", "p": 190, "s": 3}]}, {"title": "Unit 13: Myths and Literature", "topics": [{"n": "Bengal's Face", "p": 196, "s": 1}, {"n": "Orpheus", "p": 200, "s": 1}, {"n": "The Legend of Gazi", "p": 202, "s": 1}, {"n": "Hercules", "p": 204, "s": 1}]}]}, {"id": "eng", "name": "English Grammar (বেসিক থেকে)", "color": "#db2777", "total": 1022, "groups": [{"title": "Nirvor ভিডিও ক্লাস — বেসিক থেকে (আগে ভিডিও, পরে Master practice)", "topics": [{"n": "Noun", "p": null, "s": 0, "dual": true}, {"n": "Number", "p": null, "s": 0, "dual": true}, {"n": "Gender", "p": null, "s": 0, "dual": true}, {"n": "Pronoun", "p": null, "s": 0, "dual": true}, {"n": "Verb", "p": null, "s": 0, "dual": true}, {"n": "Adjective", "p": null, "s": 0, "dual": true}, {"n": "Adverb", "p": null, "s": 0, "dual": true}, {"n": "Articles", "p": null, "s": 0, "dual": true}, {"n": "Degree of Comparison", "p": null, "s": 0, "dual": true}, {"n": "Conjunction and Linkers", "p": null, "s": 0, "dual": true}, {"n": "Interjection", "p": null, "s": 0, "dual": true}, {"n": "Tense + Sequence of Tense", "p": null, "s": 0, "dual": true}, {"n": "Conditional Sentences", "p": null, "s": 0, "dual": true}, {"n": "Present Subjunctive", "p": null, "s": 0, "dual": true}, {"n": "Voice Change", "p": null, "s": 0, "dual": true}, {"n": "Narration", "p": null, "s": 0, "dual": true}, {"n": "Subject-Verb Agreement", "p": null, "s": 0, "dual": true}, {"n": "Right Form of Verb", "p": null, "s": 0, "dual": true}, {"n": "Inversion of Verb", "p": null, "s": 0, "dual": true}, {"n": "Affirmative and Negative Agreement", "p": null, "s": 0, "dual": true}, {"n": "Dangling Modifier", "p": null, "s": 0, "dual": true}, {"n": "Parallelism and Structure Agreement", "p": null, "s": 0, "dual": true}, {"n": "Redundancy", "p": null, "s": 0, "dual": true}, {"n": "Sentence and Its Kinds", "p": null, "s": 0, "dual": true}, {"n": "Phrase", "p": null, "s": 0, "dual": true}, {"n": "Clause", "p": null, "s": 0, "dual": true}, {"n": "Changing Sentence (Simple/Complex/Compound)", "p": null, "s": 0, "dual": true}, {"n": "Tag Question", "p": null, "s": 0, "dual": true}, {"n": "WH Question", "p": null, "s": 0, "dual": true}, {"n": "Embedded Question", "p": null, "s": 0, "dual": true}, {"n": "Sentence Correction", "p": null, "s": 0, "dual": true}, {"n": "Figure of Speech", "p": null, "s": 0, "dual": true}, {"n": "Literary Terms", "p": null, "s": 0, "dual": true}, {"n": "Periods of English Literature", "p": null, "s": 0, "dual": true}, {"n": "Designation of Authors", "p": null, "s": 0, "dual": true}, {"n": "Quotation", "p": null, "s": 0, "dual": true}]}, {"title": "Master বই — Grammar practice", "topics": [{"n": "Parts of Speech ও Noun", "p": 1, "s": 20}, {"n": "Number", "p": 33, "s": 14}, {"n": "Pronoun", "p": 56, "s": 13}, {"n": "Verb: Gerund ও Participle", "p": 77, "s": 20}, {"n": "Articles", "p": 109, "s": 12}, {"n": "Degree of Comparison", "p": 128, "s": 12}, {"n": "Conjunction ও Linkers", "p": 148, "s": 10}, {"n": "Identification of Parts of Speech", "p": 164, "s": 6}, {"n": "Interchange of Parts of Speech", "p": 174, "s": 38}, {"n": "Same Word as Different Parts of Speech", "p": 235, "s": 93}, {"n": "Identification of Tense", "p": 385, "s": 2}, {"n": "Voice", "p": 389, "s": 20}, {"n": "Narration", "p": 421, "s": 17}, {"n": "Subject-Verb Agreement", "p": 448, "s": 18}, {"n": "Right Form of Verb", "p": 477, "s": 49}, {"n": "Conditional Sentence", "p": 556, "s": 12}, {"n": "Inversion", "p": 576, "s": 2}, {"n": "Affirmative & Negative Agreement", "p": 580, "s": 2}, {"n": "Present Subjunctive", "p": 584, "s": 4}, {"n": "Sentence — Kinds", "p": 591, "s": 9}, {"n": "Identification of Phrase", "p": 605, "s": 5}, {"n": "Identification of Clause", "p": 613, "s": 6}, {"n": "Simple, Complex ও Compound Sentence", "p": 623, "s": 11}, {"n": "Tag Question", "p": 640, "s": 2}, {"n": "WH Question ও Embedded Question", "p": 644, "s": 6}, {"n": "Correction", "p": 654, "s": 16}, {"n": "Pinpoint Error Detection", "p": 680, "s": 292}, {"n": "Literature: Authors & Works", "p": 1153, "s": 41}, {"n": "Figures of Speech", "p": 1220, "s": 7}]}, {"title": "Master বই — Vocabulary (ক্লাসে নেই, বই থেকে)", "topics": [{"n": "Preposition", "p": 251, "s": 8}, {"n": "Appropriate Prepositions", "p": 277, "s": 21}, {"n": "Group Verbs / Phrasal Verbs", "p": 349, "s": 108}, {"n": "Correct Spelling", "p": 721, "s": 12}, {"n": "Vocabulary (মূল অংশ)", "p": 762, "s": 8}, {"n": "Synonym", "p": 789, "s": 14}, {"n": "Antonym", "p": 836, "s": 13}, {"n": "Idioms & Phrases", "p": 881, "s": 29}, {"n": "Substitution", "p": 980, "s": 50}]}]}]};
 
-var GK_BD=[["বাংলাদেশ পরিচিতি",5],["প্রাচীন বাংলার ইতিহাস",16],["উপমহাদেশে ইসলামের আবির্ভাব, মুসলিম শাসন ও মুঘল সাম্রাজ্য",20],["ইংরেজ শাসন, সংস্কার ও রাজনৈতিক আন্দোলন",24],["পাকিস্তান আমল",28],["মহান মুক্তিযুদ্ধ",33],["জিয়াউর রহমান, জাতীয় চার নেতা ও জাতীয় দিবস",45],["বাংলাদেশের সংবিধান, সংসদ ও প্রশাসন",50],["বাংলাদেশের শিক্ষা ও চিকিৎসা",62],["আবহাওয়া ও জলবায়ু, নদ-নদী, পাহাড়-দ্বীপ",67],["বাংলাদেশের সম্পদ, শিল্প, অর্থনীতি ও বন্দর",73],["ভাস্কর্য, দর্শনীয় স্থান, মসজিদ-মন্দির ও প্রতিষ্ঠান",84],["শিল্পী ও সংস্কৃতি, বাংলা সাহিত্য, চলচ্চিত্র",90],["গণমাধ্যম, প্রতিরক্ষা বাহিনী, পরিবহন ও আন্তর্জাতিক ক্ষেত্রে বাংলাদেশ",95],["বাংলাদেশের খেলাধুলা",99]];
-var GK_INTL=[["পৃথিবী পরিচিতি",101],["এশিয়া মহাদেশ",107],["ইউরোপ",116],["আফ্রিকা মহাদেশ",123],["উত্তর ও দক্ষিণ আমেরিকা, ওশেনিয়া",125],["বিশ্বের অঞ্চল পরিচিতি, সমসাময়িক সমস্যা ও প্রাচীন সভ্যতা",130],["বিপ্লব, আলোচিত যুদ্ধ, চুক্তি ও গোয়েন্দা সংস্থা",134],["প্রথম ও দ্বিতীয় বিশ্বযুদ্ধ, জাতিপুঞ্জ ও জাতিসংঘ",140],["আন্তর্জাতিক রাজনৈতিক, অর্থনৈতিক, আঞ্চলিক ও সামরিক সংস্থা",147],["বিখ্যাত ব্যক্তিত্ব, বিখ্যাত গ্রন্থ ও মনীষীদের উক্তি",156],["বিখ্যাত প্রণালি, নদ-নদী, দ্বীপ, মরুভূমি ও পর্বত",160],["সীমারেখা ও অক্ষরেখা, দিবস, বিমান সংস্থা, লাইব্রেরি ও জাদুঘর",165],["বিশ্বের উপজাতি, বিশ্ব ইতিহাসে নারী, বিশ্বের প্রথম ও চিত্রশিল্পী",169],["পুরস্কার ও সম্মাননা, সংবাদ সংস্থা, খেলাধুলা ও Abbreviation",172],["মৌলিক বিষয়াবলি",180]];
+const KEY = "porarRoutineV1";
+let S = {done:{}, logs:{}, deadline:"2027-03-19"};
+try{ const raw = localStorage.getItem(KEY); if(raw){ const p = JSON.parse(raw); if(p && p.done) S = p; } }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const BND = "০১২৩৪৫৬৭৮৯";
+function bn(n){ return String(n).replace(/[0-9]/g, function(d){ return BND[+d]; }); }
+function todayStr(d){ d = d || new Date(); const m = ("0"+(d.getMonth()+1)).slice(-2), dd = ("0"+d.getDate()).slice(-2); return d.getFullYear()+"-"+m+"-"+dd; }
+function daysLeft(){ const now = new Date(); now.setHours(0,0,0,0); const dl = new Date(S.deadline+"T00:00:00"); const d = Math.ceil((dl - now)/86400000); return Math.max(1, d); }
+function esc(t){ return t.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 
-/* HSC 2026 সিলেবাস — সাহিত্যপাঠ: গদ্য ১২ + কবিতা ১২ (পৃষ্ঠা = সাহিত্যপাঠ পাঠ্যবই) */
-var B1_PROSE=[["বাংলার নব্য লেখকদিগের প্রতি নিবেদন — বঙ্কিমচন্দ্র",15],["অপরিচিতা — রবীন্দ্রনাথ ঠাকুর",26],["সাহিত্যে খেলা — প্রমথ চৌধুরী",40],["বিলাসী — শরৎচন্দ্র চট্টোপাধ্যায়",47],["অর্ধাঙ্গী — রোকেয়া সাখাওয়াত হোসেন",61],["যৌবনের গান — কাজী নজরুল ইসলাম",85],["জীবন ও বৃক্ষ — মোতাহের হোসেন চৌধুরী",96],["গন্তব্য কাবুল — সৈয়দ মুজতবা আলী",104],["মাসি-পিসি — মানিক বন্দ্যোপাধ্যায়",114],["কপিলদাস মুর্মুর শেষ কাজ — শওকত আলী",168],["নেকলেস — মোপাসাঁ",194],["রেইনকোট — আখতারুজ্জামান ইলিয়াস",186]];
-var B1_POEM=[["ঋতু বর্ণন — আলাওল",220],["বিভীষণের প্রতি মেঘনাদ — মাইকেল মধুসূদন দত্ত",227],["সোনার তরী — রবীন্দ্রনাথ ঠাকুর",248],["বিদ্রোহী — কাজী নজরুল ইসলাম",260],["সুচেতনা — জীবনানন্দ দাশ",270],["প্রতিদান — জসীমউদ্দীন",274],["তাহারেই পড়ে মনে — সুফিয়া কামাল",277],["পদ্মা — ফররুখ আহমদ",289],["আঠারো বছর বয়স — সুকান্ত ভট্টাচার্য",296],["ফেব্রুয়ারি ১৯৬৯ — শামসুর রাহমান",300],["আমি কিংবদন্তির কথা বলছি — আবু জাফর ওবায়দুল্লাহ",314],["প্রত্যাবর্তনের লজ্জা — আল মাহমুদ",328]];
+// flatten
+const TOPICS = [];
+DATA.subjects.forEach(function(sub){
+  sub.groups.forEach(function(g, gi){
+    g.topics.forEach(function(t, ti){
+      TOPICS.push({id: sub.id+":"+gi+":"+ti, sid: sub.id, name: t.n, p: t.p, s: t.s, dual: !!t.dual});
+    });
+  });
+});
+function isDone(t){ if(t.dual) return !!(S.done[t.id+"#v"] && S.done[t.id+"#p"]); return !!S.done[t.id]; }
+function subjTopics(sid){ return TOPICS.filter(function(t){ return t.sid === sid; }); }
+function subjDonePages(sub){ let d = 0; subjTopics(sub.id).forEach(function(t){ if(isDone(t)) d += t.s; }); return Math.min(d, sub.total); }
+function subjDoneCount(sid){ return subjTopics(sid).filter(isDone).length; }
 
-var B2=[["ভাষা ও বাংলা ভাষা",3],["বাংলা ভাষার রীতি ও বিভাজন",5],["বাংলা লিপি",13],["বাংলা ব্যাকরণ ও এর আলোচ্য বিষয়",14],["বাগ্‌যন্ত্র",22],["ধ্বনি প্রকরণ",23],["বর্ণের উচ্চারণ",39],["ধ্বনি পরিবর্তন",45],["ণ-ত্ব ও ষ-ত্ব বিধান",54],["সন্ধি",58],["শব্দ সম্ভার",72],["নর ও নারীবাচক শব্দ",89],["সংখ্যাবাচক শব্দ",94],["শব্দ দ্বিত্ব",97],["বচন",102],["নির্দেশক",108],["উপসর্গ",110],["সমাস",116],["ধাতু",126],["প্রকৃতি ও প্রত্যয়",136],["শব্দ ও পদের গঠন",155],["পদ প্রকরণ",161],["বিশেষ্য",173],["বিশেষণ",183],["সর্বনাম",188],["অব্যয়",190],["ক্রিয়াপদ",195],["ক্রিয়া বিশেষণ",200],["অনুসর্গ",201],["যোজক",203],["আবেগ",204],["পদ পরিবর্তন",205],["ক্রিয়ার কাল",209],["ক্রিয়ার ভাব",215],["পুরুষ",217],["কারক ও বিভক্তি",218],["বাক্য প্রকরণ",241],["বাক্যের অংশ ও শ্রেণিবিভাগ",243],["উদ্দেশ্য ও বিধেয়",248],["বাক্য রূপান্তর",249],["বাচ্য",262],["যতি চিহ্ন",266],["উক্তি",272],["বাগধারা",273],["বানান ও বাক্যগঠন: প্রয়োগ-অপপ্রয়োগ",275],["অভিধান",310],["বাংলা একাডেমি",312],["সারাংশ ও সারমর্ম (লিখিত)",852],["অনুচ্ছেদ ও সংক্ষিপ্ত রচনা (লিখিত)",863],["ভাব-সম্প্রসারণ (লিখিত)",870]];
+const $ = function(id){ return document.getElementById(id); };
+const subjSel = $("timerSubj");
+DATA.subjects.forEach(function(sub){ const o = document.createElement("option"); o.value = sub.id; o.textContent = sub.name; subjSel.appendChild(o); });
+$("dlInput").value = S.deadline;
+$("dlInput").addEventListener("change", function(){ if(this.value){ S.deadline = this.value; save(); render(); } });
 
-var SAH=[["সিরাজউদ্দৌলা (নাটক) — সিকান্দার আবু জাফর",1],["লালসালু (উপন্যাস) — সৈয়দ ওয়ালীউল্লাহ",63],["বাংলা সাহিত্যের ইতিহাস ও আদি যুগ",744],["চর্যাপদ",754],["মধ্য যুগ ও শ্রীকৃষ্ণকীর্তন",756],["লোকসাহিত্য",766],["আধুনিক যুগ",770],["উপন্যাস",773],["নাটক",780],["প্রবন্ধ, রম্যরচনা ও ভ্রমণকাহিনি",783],["কাব্যগ্রন্থ ও ছোটগল্প",793],["কবিদের উপাধি, প্রকৃত নাম ও ছদ্মনাম",795],["মুক্তিযুদ্ধভিত্তিক গ্রন্থ ও চলচ্চিত্র",797],["ভাষা আন্দোলনভিত্তিক গ্রন্থ ও চলচ্চিত্র",798],["পত্রিকা, সাময়িকী ও সম্পাদক",799],["সাহিত্যিকদের বিখ্যাত উক্তি ও পঙ্‌ক্তি",800],["সাহিত্যপাঠ বিশ্লেষণ: মূলবাণী, ছন্দ ও অলংকার",314],["লেখক ও কবি পরিচিতি",336]];
-
-var E1=[["Unit One: People or Institutions Making History","Lesson 1–3 · পৃ. ১"],["Unit Two: Education and Life","Lesson 1–4 · পৃ. ১৮"],["Unit Three: Dreams","Lesson 1–3 · পৃ. ৩৭"],["Unit Four: Youthful Achievers","Lesson 1–5 · পৃ. ৪৯"],["Unit Five: Relationships","Lesson 1–3 · পৃ. ৬৭"],["Unit Six: Adolescence","Lesson 1–5 · পৃ. ৮৪"],["Unit Seven: Lifestyle","Lesson 1–5 · পৃ. ১০৮"],["Unit Eight: Human Rights","Lesson 1–4 · পৃ. ১২৯"],["Unit Nine: Peace and Conflict","Lesson 1–3 · পৃ. ১৪০"],["Unit Ten: Environment and Nature","Lesson 1–5 · পৃ. ১৫৪"],["Unit Eleven: Tours and Travels","Lesson 1–3 · পৃ. ১৬৮"],["Unit Twelve: Art and Craft","Lesson 1–3 · পৃ. ১৮৩"],["Unit Thirteen: Myths and Literature","Lesson 1–4 · পৃ. ১৯৬"]];
-
-var MASTER=[["Parts of Speech ও Noun",1],["Number",33],["Pronoun",56],["Verb",77],["Articles",109],["Degree",128],["Conjunction",148],["Identification of Parts of Speech",164],["Interchange of Parts of Speech",174],["Same Word as Different Parts of Speech",235],["Preposition",251],["Appropriate Prepositions",277],["Group / Phrasal Verbs",349],["Identification of Tense",385],["Voice",389],["Narration",421],["Subject–Verb Agreement",448],["Right Form of Verb",477],["Conditional",556],["Inversion",576],["Affirmative ও Negative Agreement",580],["Present Subjunctive",584],["Sentence — Kinds",591],["Identification of Phrase",605],["Identification of Clause",613],["Simple / Complex / Compound Sentence",623],["Tag Question",640],["WH ও Embedded Question",644],["Correction",654],["Pinpoint Error",680],["Correct Spelling",721]];
-var MASTER_EXTRA=[["Vocabulary",762],["Synonym",789],["Antonym",836],["Idioms ও Phrases",881],["Substitution (One Word)",980],["Literature — Authors ও Works",1153],["Figures of Speech",1220]];
-
-var SUBJECTS=[
- {id:"gk",name:"সাধারণ জ্ঞান (GK)",book:"জোবায়ের'স GK",pages:800,color:"var(--gk)",hex:"#b3541e",groups:[{title:"বাংলাদেশ বিষয়াবলি",items:GK_BD,supp:true},{title:"আন্তর্জাতিক বিষয়াবলি",items:GK_INTL,supp:true}]},
- {id:"supp",name:"GK Supplement",book:"MCQ Practice · মূল বইয়ের ৩০ Chapter ধরে",pages:200,color:"var(--supp)",hex:"#7a4b9e",groups:[{title:"বাংলাদেশ — Practice",items:GK_BD},{title:"আন্তর্জাতিক — Practice",items:GK_INTL}]},
- {id:"b1",name:"বাংলা ১ম পত্র",book:"সাহিত্যপাঠ (NCTB) — HSC 2026 সিলেবাস + অভিযাত্রী",pages:600,color:"var(--b1)",hex:"#1e7a4f",groups:[{title:"গদ্য — সিলেবাসের ১২ পাঠ",items:B1_PROSE},{title:"কবিতা — সিলেবাসের ১২ পাঠ",items:B1_POEM}]},
- {id:"b2",name:"বাংলা ২য় পত্র",book:"অভিযাত্রী — ব্যাকরণ ও লিখিত",pages:596,color:"var(--b2)",hex:"#2563a8",groups:[{title:"ব্যাকরণ ও লিখিত অংশ",items:B2}]},
- {id:"sah",name:"বাংলা সাহিত্য",book:"সহপাঠ (NCTB) + সাহিত্যের ইতিহাস",pages:152,color:"var(--sah)",hex:"#a8326e",groups:[{title:"সহপাঠ ও ইতিহাস",items:SAH}]},
- {id:"e1",name:"ইংরেজি ১ম পত্র",book:"English for Today (NCTB) · ১৩ Unit, ৫০ Lesson",pages:200,color:"var(--e1)",hex:"#0e7c86",groups:[{title:"Units",items:E1,unit:true}]},
- {id:"eng",name:"English Grammar — Master",book:"Nirvor Zero to Hero: আগে ভিডিও, পরে Master practice · সহজ থেকে কঠিন",pages:1022,color:"var(--eng)",hex:"#8a6d1a",groups:[{title:"Beginner Path — Nirvor ভিডিও + Master Practice",items:MASTER,path:true},{title:"শব্দভান্ডার ও সাহিত্য — শুধু Master বই থেকে (ভিডিও ক্লাসে নেই)",items:MASTER_EXTRA}]}
-];
-var TOTAL_PAGES=3570, DAY_MINUTES=360;
-
-var state={}; // topic key -> true
-var filters={};
-var totalTopics=0;
-var todayMin={}; // subject id -> minutes studied today (timer)
-SUBJECTS.forEach(function(s){todayMin[s.id]=0});
-var loggedPages=0, loggedHours=0;
-
-function key(sid,gi,ii,sub){return sid+"-"+gi+"-"+ii+(sub?"-s":"")}
-function planMin(s){return Math.round(DAY_MINUTES*s.pages/TOTAL_PAGES)}
-function todayTotalMin(){var t=loggedHours*60;for(var k in todayMin)t+=todayMin[k];return t}
+// build subject sections
+const main = $("subjects");
+DATA.subjects.forEach(function(sub){
+  const det = document.createElement("details"); det.className = "subj"; det.id = "det-"+sub.id;
+  let h = '<summary style="border-left-color:'+sub.color+'"><div class="row"><div class="grow"><div style="font-weight:700;font-size:16px">'+esc(sub.name)+'</div><div class="mut" id="sum-'+sub.id+'"></div></div><div style="text-align:right;min-width:86px"><div style="font-weight:800" id="pct-'+sub.id+'">০%</div><div class="bar" style="margin-top:4px"><i id="bar-'+sub.id+'" style="background:'+sub.color+';width:0%"></i></div></div></div></summary>';
+  h += '<div class="sbody"><div class="filters" data-f="'+sub.id+'"><button data-v="all" class="on">সব</button><button data-v="done">শেষ হয়েছে</button><button data-v="left">বাকি আছে</button></div>';
+  sub.groups.forEach(function(g, gi){
+    h += '<div class="gtitle">'+esc(g.title)+'</div>';
+    g.topics.forEach(function(t, ti){
+      const id = sub.id+":"+gi+":"+ti;
+      h += '<div class="topic" id="row-'+id+'" data-sid="'+sub.id+'">';
+      if(t.dual){
+        h += '<div class="nm">'+esc(t.n)+'<div class="dual"><label><input type="checkbox" data-dual="v" data-tid="'+id+'"> ভিডিও ক্লাস</label><label><input type="checkbox" data-dual="p" data-tid="'+id+'"> Master practice</label></div></div>';
+      } else {
+        h += '<input type="checkbox" data-tid="'+id+'"><div class="nm">'+esc(t.n)+'</div>';
+        h += '<div class="pg">'+(t.p ? "পৃ. "+bn(t.p)+" · " : "")+bn(t.s)+" পৃ.</div>";
+      }
+      h += '</div>';
+    });
+  });
+  h += '</div>';
+  det.innerHTML = h;
+  main.appendChild(det);
+});
+main.addEventListener("change", function(e){
+  const tid = e.target.getAttribute("data-tid"); if(!tid) return;
+  const dual = e.target.getAttribute("data-dual");
+  const key = dual ? tid+"#"+dual : tid;
+  if(e.target.checked) S.done[key] = 1; else delete S.done[key];
+  save(); render();
+});
+main.addEventListener("click", function(e){
+  if(e.target.tagName !== "BUTTON" || !e.target.parentElement.getAttribute("data-f")) return;
+  const sid = e.target.parentElement.getAttribute("data-f"), v = e.target.getAttribute("data-v");
+  e.target.parentElement.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", b === e.target); });
+  document.querySelectorAll('.topic[data-sid="'+sid+'"]').forEach(function(r){
+    const t = TOPICS.find(function(x){ return "row-"+x.id === r.id; });
+    const d = t ? isDone(t) : false;
+    r.style.display = (v === "all" || (v === "done" && d) || (v === "left" && !d)) ? "" : "none";
+  });
+});
 
 function render(){
-  var nav=document.getElementById("subjNav"), host=document.getElementById("subjects");
-  nav.innerHTML=""; host.innerHTML=""; totalTopics=0;
-  SUBJECTS.forEach(function(s){
-    var a=document.createElement("a"); a.href="#"+s.id;
-    a.innerHTML='<i class="dot" style="background:'+s.hex+';margin-right:7px"></i>'+s.name; nav.appendChild(a);
-    var sec=document.createElement("section"); sec.className="subject card"; sec.id=s.id; sec.style.setProperty("--c",s.hex);
-    var total=0; s.groups.forEach(function(g){total+=g.items.length});
-    totalTopics+=total;
-    var head=document.createElement("div"); head.className="subj-head";
-    head.innerHTML='<div><span class="pill" style="background:'+s.hex+'">'+s.name+'</span><div class="meta" style="margin-top:6px">'+s.book+'</div></div><div class="meta" data-role="subjstat"></div>';
-    sec.appendChild(head);
-    var bar=document.createElement("div"); bar.className="bar"; bar.innerHTML='<i style="background:'+s.hex+';width:0%"></i>'; bar.setAttribute("data-role","subjbar"); sec.appendChild(bar);
-    var f=document.createElement("div"); f.className="filters";
-    [["all","সব"],["done","শেষ হয়েছে"],["left","বাকি আছে"]].forEach(function(o){
-      var b=document.createElement("button"); b.type="button"; b.textContent=o[1]; b.dataset.f=o[0];
-      if((filters[s.id]||"all")===o[0]) b.className="on";
-      b.onclick=function(){filters[s.id]=o[0]; render();};
-      f.appendChild(b);
-    });
-    sec.appendChild(f);
-    s.groups.forEach(function(g,gi){
-      var gt=document.createElement("div"); gt.className="group"; gt.textContent=g.title; sec.appendChild(gt);
-      var ul=document.createElement("ul"); ul.className="topics";
-      g.items.forEach(function(it,ii){
-        var k=key(s.id,gi,ii);
-        var li=document.createElement("li"); li.dataset.k=k;
-        var lab=document.createElement("label"); lab.className="topic";
-        var cb=document.createElement("input"); cb.type="checkbox"; cb.checked=!!state[k];
-        cb.onchange=function(){state[k]=cb.checked; update();};
-        var t=document.createElement("span"); t.className="t"; t.textContent=it[0];
-        var pg=document.createElement("span"); pg.className="pg"; pg.textContent=g.unit?it[1]:("পৃ. "+bn(it[1]));
-        lab.appendChild(cb); lab.appendChild(t); lab.appendChild(pg); li.appendChild(lab);
-        if(g.path){var p=document.createElement("div"); p.className="path"; p.style.margin="0 4px 8px 35px"; p.textContent="ধাপ ১: Nirvor ভিডিও ক্লাস · ধাপ ২: Master বইয়ে practice"; li.appendChild(p);}
-        if(g.supp){
-          var sk=key(s.id,gi,ii,true);
-          var sd=document.createElement("div"); sd.className="substep";
-          var sl=document.createElement("label");
-          var sc=document.createElement("input"); sc.type="checkbox"; sc.checked=!!state[sk];
-          sc.onchange=function(){state[sk]=sc.checked; update();};
-          sl.appendChild(sc); sl.appendChild(document.createTextNode("Supplement practice শেষ"));
-          sd.appendChild(sl); li.appendChild(sd);
-        }
-        ul.appendChild(li);
-      });
-      sec.appendChild(ul);
-    });
-    host.appendChild(sec);
+  const dl = daysLeft();
+  $("daysLeft").textContent = bn(dl);
+  $("dlText").textContent = S.deadline;
+  let tp = 0, td = 0, tc = 0, tdc = 0;
+  DATA.subjects.forEach(function(sub){
+    const d = subjDonePages(sub), c = subjDoneCount(sub.id), n = subjTopics(sub.id).length;
+    tp += sub.total; td += d; tc += n; tdc += c;
+    $("sum-"+sub.id).textContent = "শেষ "+bn(d)+" · বাকি "+bn(sub.total - d)+" পৃষ্ঠা · টপিক "+bn(c)+"/"+bn(n);
+    const pct = sub.total ? Math.round(d*100/sub.total) : 0;
+    $("pct-"+sub.id).textContent = bn(pct)+"%";
+    $("bar-"+sub.id).style.width = pct+"%";
   });
-  update();
+  $("totPct").textContent = bn(tp ? Math.round(td*100/tp) : 0)+"%";
+  $("totBar").style.width = (tp ? td*100/tp : 0)+"%";
+  $("pgChip").textContent = bn(td)+" / "+bn(tp)+" পৃষ্ঠা";
+  $("tpChip").textContent = bn(tdc)+" / "+bn(tc)+" টপিক";
+  // sync checkboxes + row styles
+  TOPICS.forEach(function(t){
+    const row = $("row-"+t.id); if(!row) return;
+    row.classList.toggle("done", isDone(t));
+    row.querySelectorAll("input[type=checkbox]").forEach(function(cb){
+      const dual = cb.getAttribute("data-dual");
+      cb.checked = dual ? !!S.done[t.id+"#"+dual] : !!S.done[t.id];
+    });
+  });
+  renderToday(dl); renderSplit(); renderLog();
 }
 
+function renderToday(dl){
+  const list = $("todayList"); let html = "", quotaSum = 0;
+  DATA.subjects.forEach(function(sub){
+    const rem = subjTopics(sub.id).filter(function(t){ return !isDone(t); });
+    if(!rem.length) return;
+    const remPages = rem.reduce(function(a,t){ return a + t.s; }, 0);
+    const quota = Math.max(1, Math.ceil(remPages / dl)); quotaSum += quota;
+    let acc = 0; const picks = []; const groupSeen = {};
+    for(let i = 0; i < rem.length; i++){
+      const t = rem[i];
+      if(acc >= quota && t.s > 0) break;
+      if(t.s === 0){ const gk = t.id.split(":")[1]; if(groupSeen[gk]) continue; groupSeen[gk] = 1; }
+      picks.push(t); acc += t.s;
+      if(acc >= quota && t.s > 0) break;
+    }
+    picks.forEach(function(t){
+      html += '<div class="today-item"><input type="checkbox" data-today="'+t.id+'"><span class="tag" style="background:'+sub.color+'">'+esc(sub.name.split(" (")[0])+'</span><span>'+esc(t.name)+(t.dual ? ' <span class="mut">(ভিডিও + practice)</span>' : '')+'</span></div>';
+    });
+  });
+  list.innerHTML = html || '<div class="mut">সব টপিক শেষ — অভিনন্দন!</div>';
+  $("todayInfo").textContent = "আজকের লক্ষ্য ≈ "+bn(quotaSum)+" পৃষ্ঠা (বাকি পড়া ÷ বাকি দিন)। টিক দিলে তালিকা নিজে নিজে এগিয়ে যাবে।";
+  $("paceText").textContent = "আজকের পৃষ্ঠা-লক্ষ্য ≈ "+bn(quotaSum);
+}
+$("todayCard").addEventListener("change", function(e){
+  const id = e.target.getAttribute("data-today"); if(!id) return;
+  const t = TOPICS.find(function(x){ return x.id === id; }); if(!t) return;
+  if(t.dual){ S.done[id+"#v"] = 1; S.done[id+"#p"] = 1; } else S.done[id] = 1;
+  save(); render();
+});
+
+// timer
+let tSec = 0, tRun = null;
+function tFmt(s){ const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), ss = s%60; return bn(("0"+h).slice(-2)+":"+("0"+m).slice(-2)+":"+("0"+ss).slice(-2)); }
+function tDraw(){ $("timerText").textContent = tFmt(tSec); }
+$("tStart").addEventListener("click", function(){ if(tRun) return; tRun = setInterval(function(){ tSec++; tDraw(); }, 1000); });
+$("tPause").addEventListener("click", function(){ clearInterval(tRun); tRun = null; });
+$("tStop").addEventListener("click", function(){
+  clearInterval(tRun); tRun = null;
+  const mins = Math.round(tSec/60);
+  if(mins > 0){ const d = todayStr(); const L = S.logs[d] || {p:0, m:0, s:{}}; L.m += mins; L.s = L.s || {}; const sid = subjSel.value; L.s[sid] = (L.s[sid]||0) + mins; S.logs[d] = L; save(); }
+  tSec = 0; tDraw(); render();
+});
+
+// daily log
+$("logSave").addEventListener("click", function(){
+  const p = parseInt($("logPages").value || "0", 10), m = parseInt($("logMins").value || "0", 10);
+  const d = todayStr(); const L = S.logs[d] || {p:0, m:0, s:{}};
+  L.p += isNaN(p) ? 0 : p; L.m += isNaN(m) ? 0 : m; S.logs[d] = L;
+  $("logPages").value = ""; $("logMins").value = ""; save(); render();
+});
+function renderLog(){
+  const L = S.logs[todayStr()] || {p:0, m:0};
+  $("logToday").textContent = "আজ: "+bn(L.p)+" পৃষ্ঠা · "+bn(L.m)+" মিনিট";
+  let h = "";
+  for(let i = 6; i >= 0; i--){
+    const d = new Date(); d.setDate(d.getDate() - i); const k = todayStr(d);
+    const mins = (S.logs[k] || {m:0}).m;
+    const ht = Math.max(3, Math.min(56, Math.round(mins/360*56)));
+    h += '<div class="d"><i style="height:'+ht+'px"></i>'+bn(Math.round(mins/60*10)/10)+" ঘ."+'</div>';
+  }
+  $("weekChart").innerHTML = h;
+}
+
+// daily 6h split by remaining pages
 function renderSplit(){
-  var host=document.getElementById("splitList"); host.innerHTML="";
-  SUBJECTS.forEach(function(s){
-    var plan=planMin(s), done=todayMin[s.id];
-    var row=document.createElement("div"); row.className="split-row";
-    row.innerHTML='<div class="split-top"><span><i class="dot" style="background:'+s.hex+'"></i>'+s.name+'</span><span class="plan">আজ '+fmtMin(done)+' · প্ল্যান '+fmtMin(plan)+'</span></div><div class="split-bar"><i style="background:'+s.hex+';width:'+Math.min(100,plan?done/plan*100:0)+'%"></i></div>';
-    host.appendChild(row);
+  const L = S.logs[todayStr()] || {s:{}}; const per = L.s || {};
+  let remTot = 0; const rows = [];
+  DATA.subjects.forEach(function(sub){ const r = sub.total - subjDonePages(sub); remTot += r; rows.push({sub: sub, r: r}); });
+  let bar = "", list = "";
+  rows.forEach(function(x){
+    const mins = remTot ? Math.round(x.r/remTot*360) : 0;
+    if(x.r > 0) bar += '<i style="background:'+x.sub.color+';width:'+(x.r/remTot*100)+'%"></i>';
+    list += '<div class="splitrow"><span class="dot" style="background:'+x.sub.color+'"></span><span class="grow">'+esc(x.sub.name)+'</span><span class="mut">আজ পড়া '+bn(per[x.sub.id]||0)+' মি.</span><b>'+bn(Math.floor(mins/60))+' ঘ. '+bn(mins%60)+' মি.</b></div>';
   });
-  var tot=todayTotalMin();
-  document.getElementById("splitTotal").textContent="আজ মোট পড়া হয়েছে "+fmtMin(tot)+" / ৬ ঘণ্টা"+(tot>=360?" — আজকের সময়ের লক্ষ্য পূরণ হয়েছে।":" · বাকি "+fmtMin(360-tot));
-  document.getElementById("todayTimeBar").style.width=Math.min(100,tot/360*100)+"%";
-  document.getElementById("todayTimeTxt").textContent=tot>0?("আজ পড়া হয়েছে "+fmtMin(tot)+" — লক্ষ্য ৬ ঘণ্টা।"):("আজ এখনো সময় লগ হয়নি — লক্ষ্য ৬ ঘণ্টা।");
+  $("splitBar").innerHTML = bar; $("splitList").innerHTML = list;
 }
 
-function update(){
-  var doneTopics=0, donePagesTotal=0, summary=[];
-  SUBJECTS.forEach(function(s){
-    var total=0, done=0;
-    s.groups.forEach(function(g,gi){ g.items.forEach(function(it,ii){ total++; if(state[key(s.id,gi,ii)]) done++; }); });
-    doneTopics+=done;
-    var dp=Math.round(done/total*s.pages); donePagesTotal+=dp;
-    summary.push({s:s,done:done,total:total,dp:dp,left:s.pages-dp});
-    var sec=document.getElementById(s.id); if(!sec) return;
-    sec.querySelector('[data-role="subjstat"]').textContent="শেষ "+bn(dp)+" · বাকি "+bn(s.pages-dp)+" পৃষ্ঠা · টপিক "+bn(done)+"/"+bn(total);
-    sec.querySelector('[data-role="subjbar"] i').style.width=(total?done/total*100:0)+"%";
-    var f=filters[s.id]||"all";
-    sec.querySelectorAll("li[data-k]").forEach(function(li){
-      var isDone=!!state[li.dataset.k];
-      li.classList.toggle("done",isDone);
-      li.classList.toggle("hidden",(f==="done"&&!isDone)||(f==="left"&&isDone));
-    });
-  });
-  document.getElementById("stPages").textContent=bn(donePagesTotal)+" / "+bn(TOTAL_PAGES);
-  document.getElementById("stPagesBar").style.width=(donePagesTotal/TOTAL_PAGES*100)+"%";
-  document.getElementById("stTopics").textContent=bn(doneTopics)+" / "+bn(totalTopics);
-  document.getElementById("stTopicsBar").style.width=(totalTopics?doneTopics/totalTopics*100:0)+"%";
-  var pct=Math.round(donePagesTotal/TOTAL_PAGES*100);
-  document.getElementById("stPct").textContent=bn(pct)+"%";
-  document.getElementById("stPctBar").style.width=pct+"%";
-  var sl=document.getElementById("summaryList"); sl.innerHTML="";
-  summary.forEach(function(r){
-    var d=document.createElement("div"); d.className="sumrow";
-    d.innerHTML='<span><i class="dot" style="background:'+r.s.hex+'"></i>'+r.s.name+'</span><span class="r">শেষ '+bn(r.dp)+' · বাকি '+bn(r.left)+' পৃষ্ঠা</span>';
-    sl.appendChild(d);
-  });
-  var now=new Date(); var end=new Date(2027,2,19);
-  var days=Math.max(1,Math.ceil((end-now)/86400000));
-  document.getElementById("stDays").textContent=bn(days);
-  var left=TOTAL_PAGES-donePagesTotal;
-  document.getElementById("dailyPages").textContent=bn(Math.max(0,Math.ceil(left/days)))+" পৃষ্ঠা";
-  renderSplit();
-}
-
-/* ---------- manual log ---------- */
-document.getElementById("logBtn").onclick=function(){
-  var p=parseFloat(document.getElementById("logPages").value)||0;
-  var h=parseFloat(document.getElementById("logHours").value)||0;
-  loggedPages+=p; loggedHours+=h;
-  document.getElementById("logMsg").textContent="আজ মোট লগ: "+bn(loggedPages)+" পৃষ্ঠা · "+fmtMin(loggedHours*60)+" (টাইমারের সময় আলাদাভাবে বিষয় ধরে যোগ হয়)।";
-  renderSplit();
-};
-
-/* ---------- study timer ---------- */
-var tRun=false, tStart=0, tAccum=0, tTick=null;
-var sel=document.getElementById("timerSubj");
-SUBJECTS.forEach(function(s){var o=document.createElement("option"); o.value=s.id; o.textContent=s.name; sel.appendChild(o);});
-function tElapsed(){return tAccum+(tRun?(Date.now()-tStart)/1000:0)}
-function tShow(){document.getElementById("clock").textContent=fmtClock(Math.floor(tElapsed()))}
-function tButtons(){
-  document.getElementById("btnStart").disabled=tRun;
-  document.getElementById("btnPause").disabled=!tRun;
-  document.getElementById("btnDone").disabled=(tElapsed()<1);
-  sel.disabled=tRun;
-}
-document.getElementById("btnStart").onclick=function(){
-  if(tRun) return;
-  tRun=true; tStart=Date.now();
-  tTick=setInterval(tShow,500);
-  document.getElementById("timerState").textContent="টাইমার চলছে — "+sel.options[sel.selectedIndex].textContent+" পড়া হচ্ছে।";
-  tButtons();
-};
-document.getElementById("btnPause").onclick=function(){
-  if(!tRun) return;
-  tAccum+=(Date.now()-tStart)/1000; tRun=false; clearInterval(tTick); tShow();
-  document.getElementById("timerState").textContent="বিরতিতে আছে — মোট "+fmtClock(Math.floor(tElapsed()))+" জমেছে।";
-  tButtons();
-};
-document.getElementById("btnDone").onclick=function(){
-  var sec=tElapsed(); if(sec<1) return;
-  if(tRun){clearInterval(tTick); tRun=false;}
-  var sid=sel.value, mins=sec/60;
-  todayMin[sid]+=mins;
-  var name=sel.options[sel.selectedIndex].textContent;
-  tAccum=0; tShow();
-  document.getElementById("timerState").textContent=name+" — আজকের হিসাবে "+fmtMin(mins)+" যোগ হলো। ওই বিষয়ে আজ মোট "+fmtMin(todayMin[sid])+"।";
-  tButtons(); renderSplit();
-};
-
-render();
-tShow(); tButtons();
+tDraw(); render();
 </script>
 </body>
 </html>
