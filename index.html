@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>পড়ার রুটিন</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f2; --surface:#ffffff; --surface2:#eceee9; --ink:#1c2420; --muted:#5c6a62; --line:#dde2db;
+  --gk:#b3541e; --supp:#7a4b9e; --b1:#1e7a4f; --b2:#2563a8; --sah:#a8326e; --e1:#0e7c86; --eng:#8a6d1a;
+  --accent:#1e7a4f; --danger:#b3372f; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141816; --surface:#1d2320; --surface2:#262d29; --ink:#e8ece9; --muted:#9fb0a5; --line:#333d37; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-size:16px;line-height:1.55}
+.wrap{max-width:1060px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:1.7rem;margin:0 0 2px;font-weight:700}
+.sub{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+.note{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--danger);border-radius:10px;padding:10px 14px;font-size:.88rem;color:var(--muted);margin-bottom:18px}
+.grid{display:grid;gap:14px}
+.stats{grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.stat .num{font-size:1.65rem;font-weight:700;line-height:1.15}
+.stat .lbl{color:var(--muted);font-size:.85rem}
+.bar{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.today{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.today{grid-template-columns:1.4fr 1fr}}
+.today h2,.subj-head h2{font-size:1.15rem;margin:0}
+.targets{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.target{flex:1 1 120px;background:var(--surface2);border-radius:10px;padding:10px 12px}
+.target b{display:block;font-size:1.25rem}
+.target span{font-size:.82rem;color:var(--muted)}
+.logrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:end}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--muted);flex:1 1 100px}
+input[type=number]{padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit;min-height:40px;width:100%}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:8px 14px;min-height:40px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+nav.subjects{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+nav.subjects a{text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:.9rem;min-height:36px;display:inline-flex;align-items:center}
+nav.subjects a i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:7px}
+section.subject{margin-top:26px}
+.subj-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.subj-head .meta{color:var(--muted);font-size:.88rem}
+.pill{display:inline-block;color:#fff;border-radius:99px;padding:2px 11px;font-size:.78rem;font-weight:600}
+.filters{display:flex;gap:6px;margin:12px 0 4px}
+.filters button{min-height:36px;padding:5px 13px;font-size:.88rem;border-radius:99px}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+ul.topics{list-style:none;margin:8px 0 0;padding:0}
+ul.topics li{border-bottom:1px solid var(--line)}
+ul.topics li:last-child{border-bottom:none}
+label.topic{display:flex;gap:11px;align-items:flex-start;padding:10px 4px;cursor:pointer;min-height:44px}
+label.topic input{width:20px;height:20px;margin-top:3px;accent-color:var(--c,var(--accent));flex:none}
+label.topic .t{flex:1}
+label.topic .pg{color:var(--muted);font-size:.82rem;white-space:nowrap}
+li.done .t{color:var(--muted);text-decoration:line-through}
+.substep{margin:0 0 8px 35px}
+.substep label{display:flex;gap:9px;align-items:center;font-size:.9rem;color:var(--muted);cursor:pointer;padding:6px 4px;min-height:36px}
+.substep input{width:18px;height:18px;accent-color:var(--supp)}
+.group{font-weight:600;margin:16px 0 2px;font-size:.98rem}
+.path{font-size:.85rem;color:var(--muted);margin-top:1px}
+footer{margin-top:36px;color:var(--muted);font-size:.85rem;text-align:center}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>পড়ার রুটিন</h1>
+  <p class="sub">ভর্তি প্রস্তুতি (মানবিক) · শেষ তারিখ ১৯ মার্চ ২০২৭</p>
+  <div class="note">এটি link version — এখানে টিক বা লগ সেভ থাকে না, পেজ বন্ধ করলে মুছে যাবে। হিসাব রাখতে মূল app ব্যবহার করো।</div>
+
+  <div class="grid stats">
+    <div class="card stat"><div class="num" id="stDays">–</div><div class="lbl">দিন বাকি (১৯ মার্চ পর্যন্ত)</div></div>
+    <div class="card stat"><div class="num" id="stPages">০ / ৩৫৭০</div><div class="lbl">পৃষ্ঠা শেষ</div><div class="bar"><i id="stPagesBar" style="width:0%"></i></div></div>
+    <div class="card stat"><div class="num" id="stTopics">০ / ০</div><div class="lbl">টপিক শেষ</div><div class="bar"><i id="stTopicsBar" style="width:0%"></i></div></div>
+    <div class="card stat"><div class="num" id="stPct">০%</div><div class="lbl">মোট অগ্রগতি</div><div class="bar"><i id="stPctBar" style="width:0%"></i></div></div>
+  </div>
+
+  <div class="grid today" style="margin-top:14px">
+    <div class="card">
+      <h2>আজকের লক্ষ্য</h2>
+      <div class="targets">
+        <div class="target"><b id="dailyPages">৩৪ পৃষ্ঠা</b><span>প্রতিদিন পড়া</span></div>
+        <div class="target"><b>৬ ঘণ্টা</b><span>মোট পড়ার সময়</span></div>
+        <div class="target"><b>১৫ মিনিট</b><span>Nirvor ভিডিও ক্লাস</span></div>
+      </div>
+      <div class="logrow">
+        <label class="f">আজ পড়েছি (পৃষ্ঠা)<input type="number" id="logPages" min="0" value="0"></label>
+        <label class="f">সময় (ঘণ্টা)<input type="number" id="logHours" min="0" step="0.5" value="0"></label>
+        <button class="primary" id="logBtn" type="button">যোগ করো</button>
+      </div>
+      <p class="path" id="logMsg" style="margin-top:8px">আজ এখনো কিছু লগ হয়নি।</p>
+    </div>
+    <div class="card">
+      <h2>বিষয় ধরে হিসাব</h2>
+      <div id="summaryList" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <nav class="subjects" id="subjNav"></nav>
+  <div id="subjects"></div>
+
+  <footer>মোট ৩৫৭০ পৃষ্ঠা · GK ৮০০ + Supplement ২০০ + বাংলা ১ম ৬০০ + বাংলা ২য় ৫৯৬ + বাংলা সাহিত্য ১৫২ + ইংরেজি ১ম ২০০ + Master English ১০২২</footer>
+</div>
+
+<script>
+var BN="০১২৩৪৫৬৭৮৯";
+function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN[+d]})}
+
+var GK_BD=[["বাংলাদেশ পরিচিতি",5],["প্রাচীন বাংলার ইতিহাস",16],["উপমহাদেশে ইসলামের আবির্ভাব, মুসলিম শাসন ও মুঘল সাম্রাজ্য",20],["ইংরেজ শাসন, সংস্কার ও রাজনৈতিক আন্দোলন",24],["পাকিস্তান আমল",28],["মহান মুক্তিযুদ্ধ",33],["জিয়াউর রহমান, জাতীয় চার নেতা ও জাতীয় দিবস",45],["বাংলাদেশের সংবিধান, সংসদ ও প্রশাসন",50],["বাংলাদেশের শিক্ষা ও চিকিৎসা",62],["আবহাওয়া ও জলবায়ু, নদ-নদী, পাহাড়-দ্বীপ",67],["বাংলাদেশের সম্পদ, শিল্প, অর্থনীতি ও বন্দর",73],["ভাস্কর্য, দর্শনীয় স্থান, মসজিদ-মন্দির ও প্রতিষ্ঠান",84],["শিল্পী ও সংস্কৃতি, বাংলা সাহিত্য, চলচ্চিত্র",90],["গণমাধ্যম, প্রতিরক্ষা বাহিনী, পরিবহন ও আন্তর্জাতিক ক্ষেত্রে বাংলাদেশ",95],["বাংলাদেশের খেলাধুলা",99]];
+var GK_INTL=[["পৃথিবী পরিচিতি",101],["এশিয়া মহাদেশ",107],["ইউরোপ",116],["আফ্রিকা মহাদেশ",123],["উত্তর ও দক্ষিণ আমেরিকা, ওশেনিয়া",125],["বিশ্বের অঞ্চল পরিচিতি, সমসাময়িক সমস্যা ও প্রাচীন সভ্যতা",130],["বিপ্লব, আলোচিত যুদ্ধ, চুক্তি ও গোয়েন্দা সংস্থা",134],["প্রথম ও দ্বিতীয় বিশ্বযুদ্ধ, জাতিপুঞ্জ ও জাতিসংঘ",140],["আন্তর্জাতিক রাজনৈতিক, অর্থনৈতিক, আঞ্চলিক ও সামরিক সংস্থা",147],["বিখ্যাত ব্যক্তিত্ব, বিখ্যাত গ্রন্থ ও মনীষীদের উক্তি",156],["বিখ্যাত প্রণালি, নদ-নদী, দ্বীপ, মরুভূমি ও পর্বত",160],["সীমারেখা ও অক্ষরেখা, দিবস, বিমান সংস্থা, লাইব্রেরি ও জাদুঘর",165],["বিশ্বের উপজাতি, বিশ্ব ইতিহাসে নারী, বিশ্বের প্রথম ও চিত্রশিল্পী",169],["পুরস্কার ও সম্মাননা, সংবাদ সংস্থা, খেলাধুলা ও Abbreviation",172],["মৌলিক বিষয়াবলি",180]];
+
+var B1_PROSE=[["মহুয়া — দ্বিজ কানাই",1],["আত্মচরিত — বিদ্যাসাগর",7],["বাংলার নব্য লেখকদিগের প্রতি নিবেদন — বঙ্কিমচন্দ্র",15],["কারবালা-প্রান্তর — মীর মশাররফ হোসেন",19],["অপরিচিতা — রবীন্দ্রনাথ ঠাকুর",26],["সাহিত্যে খেলা — প্রমথ চৌধুরী",40],["বিলাসী — শরৎচন্দ্র চট্টোপাধ্যায়",47],["অর্ধাঙ্গী — রোকেয়া সাখাওয়াত হোসেন",61],["শিক্ষাচিন্তা — কাজী আবদুল ওদুদ",70],["আহ্বান — বিভূতিভূষণ বন্দ্যোপাধ্যায়",75],["ভুলের মূল্য — কাজী মোতাহার হোসেন",81],["যৌবনের গান — কাজী নজরুল ইসলাম",85],["তাজমহল — বনফুল",92],["জীবন ও বৃক্ষ — মোতাহের হোসেন চৌধুরী",96],["মানব-কল্যাণ — আবুল ফজল",100],["গন্তব্য কাবুল — সৈয়দ মুজতবা আলী",104],["মাসি-পিসি — মানিক বন্দ্যোপাধ্যায়",114],["কলিমদ্দি দফাদার — আবু জাফর শামসুদ্দীন",122],["সৌদামিনী মালো — শওকত ওসমান",130],["চেতনার অ্যালবাম — আবদুল হক",140],["একটি তুলসী গাছের কাহিনি — সৈয়দ ওয়ালীউল্লাহ",144],["মানুষ — মুনীর চৌধুরী",148],["মৌসুম — শামসুদ্দীন আবুল কালাম",152],["গহন কোন বনের ধারে — দ্বিজেন শর্মা",160],["কপিলদাস মুর্মুর শেষ কাজ — শওকত আলী",168],["জাদুঘরে কেন যাব — আনিসুজ্জামান",176],["রেইনকোট — আখতারুজ্জামান ইলিয়াস",186],["নেকলেস — মোপাসাঁ",194]];
+var B1_POEM=[["ফুল্লরার বারোমাস্যা — মুকুন্দরাম",215],["ঋতু বর্ণন — আলাওল",220],["স্বদেশ — ঈশ্বরচন্দ্র গুপ্ত",224],["বিভীষণের প্রতি মেঘনাদ — মাইকেল মধুসূদন দত্ত",227],["সুখ — কায়কোবাদ",243],["মানব-বন্দনা — অক্ষয়কুমার বড়াল",247],["সোনার তরী — রবীন্দ্রনাথ ঠাকুর",248],["ঐকতান — রবীন্দ্রনাথ ঠাকুর",253],["নবান্ন — যতীন্দ্রনাথ সেনগুপ্ত",256],["বিদ্রোহী — কাজী নজরুল ইসলাম",260],["সাম্যবাদী — কাজী নজরুল ইসলাম",266],["সুচেতনা — জীবনানন্দ দাশ",270],["প্রতিদান — জসীমউদ্দীন",274],["তাহারেই পড়ে মনে — সুফিয়া কামাল",277],["আগে কী সুন্দর দিন কাটাইতাম — শাহ আবদুল করিম",282],["সেই অস্ত্র — আহসান হাবীব",285],["পদ্মা — ফররুখ আহমদ",289],["আলো চাই — সিকান্দার আবু জাফর",292],["আঠারো বছর বয়স — সুকান্ত ভট্টাচার্য",296],["ফেব্রুয়ারি ১৯৬৯ — শামসুর রাহমান",300],["হাড় — আলাউদ্দিন আল আজাদ",304],["তোমার আপন পতাকা — হাসান হাফিজুর রহমান",308],["আমি কিংবদন্তির কথা বলছি — আবু জাফর ওবায়দুল্লাহ",314],["নূরলদীনের কথা মনে পড়ে যায় — সৈয়দ শামসুল হক",320],["ছবি — আবু হেনা মোস্তফা কামাল",324],["প্রত্যাবর্তনের লজ্জা — আল মাহমুদ",328],["ভূমিহীন কৃষিজীবী ইচ্ছে তার — মোহাম্মদ মনিরুজ্জামান",332],["ব্ল্যাক-আউটের পূর্ণিমায় — শহীদ কাদরী",337]];
+
+var B2=[["ভাষা ও বাংলা ভাষা",3],["বাংলা ভাষার রীতি ও বিভাজন",5],["বাংলা লিপি",13],["বাংলা ব্যাকরণ ও এর আলোচ্য বিষয়",14],["বাগ্‌যন্ত্র",22],["ধ্বনি প্রকরণ",23],["বর্ণের উচ্চারণ",39],["ধ্বনি পরিবর্তন",45],["ণ-ত্ব ও ষ-ত্ব বিধান",54],["সন্ধি",58],["শব্দ সম্ভার",72],["নর ও নারীবাচক শব্দ",89],["সংখ্যাবাচক শব্দ",94],["শব্দ দ্বিত্ব",97],["বচন",102],["নির্দেশক",108],["উপসর্গ",110],["সমাস",116],["ধাতু",126],["প্রকৃতি ও প্রত্যয়",136],["শব্দ ও পদের গঠন",155],["পদ প্রকরণ",161],["বিশেষ্য",173],["বিশেষণ",183],["সর্বনাম",188],["অব্যয়",190],["ক্রিয়াপদ",195],["ক্রিয়া বিশেষণ",200],["অনুসর্গ",201],["যোজক",203],["আবেগ",204],["পদ পরিবর্তন",205],["ক্রিয়ার কাল",209],["ক্রিয়ার ভাব",215],["পুরুষ",217],["কারক ও বিভক্তি",218],["বাক্য প্রকরণ",241],["বাক্যের অংশ ও শ্রেণিবিভাগ",243],["উদ্দেশ্য ও বিধেয়",248],["বাক্য রূপান্তর",249],["বাচ্য",262],["যতি চিহ্ন",266],["উক্তি",272],["বাগধারা",273],["বানান ও বাক্যগঠন: প্রয়োগ-অপপ্রয়োগ",275],["অভিধান",310],["বাংলা একাডেমি",312],["সারাংশ ও সারমর্ম (লিখিত)",852],["অনুচ্ছেদ ও সংক্ষিপ্ত রচনা (লিখিত)",863],["ভাব-সম্প্রসারণ (লিখিত)",870]];
+
+var SAH=[["সিরাজউদ্দৌলা (নাটক) — সিকান্দার আবু জাফর",1],["লালসালু (উপন্যাস) — সৈয়দ ওয়ালীউল্লাহ",63],["বাংলা সাহিত্যের ইতিহাস ও আদি যুগ",744],["চর্যাপদ",754],["মধ্য যুগ ও শ্রীকৃষ্ণকীর্তন",756],["লোকসাহিত্য",766],["আধুনিক যুগ",770],["উপন্যাস",773],["নাটক",780],["প্রবন্ধ, রম্যরচনা ও ভ্রমণকাহিনি",783],["কাব্যগ্রন্থ ও ছোটগল্প",793],["কবিদের উপাধি, প্রকৃত নাম ও ছদ্মনাম",795],["মুক্তিযুদ্ধভিত্তিক গ্রন্থ ও চলচ্চিত্র",797],["ভাষা আন্দোলনভিত্তিক গ্রন্থ ও চলচ্চিত্র",798],["পত্রিকা, সাময়িকী ও সম্পাদক",799],["সাহিত্যিকদের বিখ্যাত উক্তি ও পঙ্‌ক্তি",800],["সাহিত্যপাঠ বিশ্লেষণ: মূলবাণী, ছন্দ ও অলংকার",314],["লেখক ও কবি পরিচিতি",336]];
+
+var E1=[["Unit One: People or Institutions Making History","Lesson 1–3 · পৃ. ১"],["Unit Two: Education and Life","Lesson 1–4 · পৃ. ১৮"],["Unit Three: Dreams","Lesson 1–3 · পৃ. ৩৭"],["Unit Four: Youthful Achievers","Lesson 1–5 · পৃ. ৪৯"],["Unit Five: Relationships","Lesson 1–3 · পৃ. ৬৭"],["Unit Six: Adolescence","Lesson 1–5 · পৃ. ৮৪"],["Unit Seven: Lifestyle","Lesson 1–5 · পৃ. ১০৮"],["Unit Eight: Human Rights","Lesson 1–4 · পৃ. ১২৯"],["Unit Nine: Peace and Conflict","Lesson 1–3 · পৃ. ১৪০"],["Unit Ten: Environment and Nature","Lesson 1–5 · পৃ. ১৫৪"],["Unit Eleven: Tours and Travels","Lesson 1–3 · পৃ. ১৬৮"],["Unit Twelve: Art and Craft","Lesson 1–3 · পৃ. ১৮৩"],["Unit Thirteen: Myths and Literature","Lesson 1–4 · পৃ. ১৯৬"]];
+
+var MASTER=[["Parts of Speech ও Noun",1],["Number",33],["Pronoun",56],["Verb",77],["Articles",109],["Degree",128],["Conjunction",148],["Identification of Parts of Speech",164],["Interchange of Parts of Speech",174],["Same Word as Different Parts of Speech",235],["Preposition",251],["Appropriate Prepositions",277],["Group / Phrasal Verbs",349],["Identification of Tense",385],["Voice",389],["Narration",421],["Subject–Verb Agreement",448],["Right Form of Verb",477],["Conditional",556],["Inversion",576],["Affirmative ও Negative Agreement",580],["Present Subjunctive",584],["Sentence — Kinds",591],["Identification of Phrase",605],["Identification of Clause",613],["Simple / Complex / Compound Sentence",623],["Tag Question",640],["WH ও Embedded Question",644],["Correction",654],["Pinpoint Error",680],["Correct Spelling",721]];
+var MASTER_EXTRA=[["Vocabulary",762],["Synonym",789],["Antonym",836],["Idioms ও Phrases",881],["Substitution (One Word)",980],["Literature — Authors ও Works",1153],["Figures of Speech",1220]];
+
+var SUBJECTS=[
+ {id:"gk",name:"সাধারণ জ্ঞান (GK)",book:"জোবায়ের'স GK",pages:800,color:"var(--gk)",hex:"#b3541e",groups:[{title:"বাংলাদেশ বিষয়াবলি",items:GK_BD,supp:true},{title:"আন্তর্জাতিক বিষয়াবলি",items:GK_INTL,supp:true}]},
+ {id:"supp",name:"GK Supplement",book:"MCQ Practice · মূল বইয়ের ৩০ Chapter ধরে",pages:200,color:"var(--supp)",hex:"#7a4b9e",groups:[{title:"বাংলাদেশ — Practice",items:GK_BD},{title:"আন্তর্জাতিক — Practice",items:GK_INTL}]},
+ {id:"b1",name:"বাংলা ১ম পত্র",book:"সাহিত্যপাঠ (NCTB) + অভিযাত্রী",pages:600,color:"var(--b1)",hex:"#1e7a4f",groups:[{title:"গদ্য — ২৮ পাঠ",items:B1_PROSE},{title:"কবিতা — ২৮ পাঠ",items:B1_POEM}]},
+ {id:"b2",name:"বাংলা ২য় পত্র",book:"অভিযাত্রী — ব্যাকরণ ও লিখিত",pages:596,color:"var(--b2)",hex:"#2563a8",groups:[{title:"ব্যাকরণ ও লিখিত অংশ",items:B2}]},
+ {id:"sah",name:"বাংলা সাহিত্য",book:"সহপাঠ (NCTB) + সাহিত্যের ইতিহাস",pages:152,color:"var(--sah)",hex:"#a8326e",groups:[{title:"সহপাঠ ও ইতিহাস",items:SAH}]},
+ {id:"e1",name:"ইংরেজি ১ম পত্র",book:"English for Today (NCTB) · ১৩ Unit, ৫০ Lesson",pages:200,color:"var(--e1)",hex:"#0e7c86",groups:[{title:"Units",items:E1,unit:true}]},
+ {id:"eng",name:"English Grammar — Master",book:"Nirvor Zero to Hero: আগে ভিডিও, পরে Master practice · সহজ থেকে কঠিন",pages:1022,color:"var(--eng)",hex:"#8a6d1a",groups:[{title:"Beginner Path — Nirvor ভিডিও + Master Practice",items:MASTER,path:true},{title:"শব্দভান্ডার ও সাহিত্য — শুধু Master বই থেকে (ভিডিও ক্লাসে নেই)",items:MASTER_EXTRA}]}
+];
+
+var state={}; // key -> true
+var filters={};
+var totalTopics=0;
+
+function key(sid,gi,ii,sub){return sid+"-"+gi+"-"+ii+(sub?"-s":"")}
+
+function render(){
+  var nav=document.getElementById("subjNav"), host=document.getElementById("subjects");
+  nav.innerHTML=""; host.innerHTML=""; totalTopics=0;
+  SUBJECTS.forEach(function(s){
+    var a=document.createElement("a"); a.href="#"+s.id;
+    a.innerHTML='<i style="background:'+s.hex+'"></i>'+s.name; nav.appendChild(a);
+    var sec=document.createElement("section"); sec.className="subject card"; sec.id=s.id; sec.style.setProperty("--c",s.hex);
+    var total=0; s.groups.forEach(function(g){total+=g.items.length});
+    totalTopics+=total;
+    var head=document.createElement("div"); head.className="subj-head";
+    head.innerHTML='<div><span class="pill" style="background:'+s.hex+'">'+s.name+'</span><div class="meta" style="margin-top:6px">'+s.book+'</div></div><div class="meta" data-role="subjstat"></div>';
+    sec.appendChild(head);
+    var bar=document.createElement("div"); bar.className="bar"; bar.innerHTML='<i style="background:'+s.hex+';width:0%"></i>'; bar.setAttribute("data-role","subjbar"); sec.appendChild(bar);
+    var f=document.createElement("div"); f.className="filters";
+    [["all","সব"],["done","শেষ হয়েছে"],["left","বাকি আছে"]].forEach(function(o){
+      var b=document.createElement("button"); b.type="button"; b.textContent=o[1]; b.dataset.f=o[0];
+      if((filters[s.id]||"all")===o[0]) b.className="on";
+      b.onclick=function(){filters[s.id]=o[0]; render();};
+      f.appendChild(b);
+    });
+    sec.appendChild(f);
+    s.groups.forEach(function(g,gi){
+      var gt=document.createElement("div"); gt.className="group"; gt.textContent=g.title; sec.appendChild(gt);
+      var ul=document.createElement("ul"); ul.className="topics";
+      g.items.forEach(function(it,ii){
+        var k=key(s.id,gi,ii);
+        var li=document.createElement("li"); li.dataset.k=k;
+        var lab=document.createElement("label"); lab.className="topic";
+        var cb=document.createElement("input"); cb.type="checkbox"; cb.checked=!!state[k];
+        cb.onchange=function(){state[k]=cb.checked; update();};
+        var t=document.createElement("span"); t.className="t"; t.textContent=it[0];
+        var pg=document.createElement("span"); pg.className="pg"; pg.textContent=g.unit?it[1]:("পৃ. "+bn(it[1]));
+        lab.appendChild(cb); lab.appendChild(t); lab.appendChild(pg); li.appendChild(lab);
+        if(g.path){var p=document.createElement("div"); p.className="path"; p.style.margin="0 4px 8px 35px"; p.textContent="ধাপ ১: Nirvor ভিডিও ক্লাস · ধাপ ২: Master বইয়ে practice"; li.appendChild(p);}
+        if(g.supp){
+          var sk=key(s.id,gi,ii,true);
+          var sd=document.createElement("div"); sd.className="substep";
+          var sl=document.createElement("label");
+          var sc=document.createElement("input"); sc.type="checkbox"; sc.checked=!!state[sk];
+          sc.onchange=function(){state[sk]=sc.checked; update();};
+          sl.appendChild(sc); sl.appendChild(document.createTextNode("Supplement practice শেষ"));
+          sd.appendChild(sl); li.appendChild(sd);
+        }
+        ul.appendChild(li);
+      });
+      sec.appendChild(ul);
+    });
+    host.appendChild(sec);
+  });
+  update();
+}
+
+function update(){
+  var doneTopics=0, donePagesTotal=0, summary=[];
+  SUBJECTS.forEach(function(s){
+    var total=0, done=0;
+    s.groups.forEach(function(g,gi){ g.items.forEach(function(it,ii){ total++; if(state[key(s.id,gi,ii)]) done++; }); });
+    doneTopics+=done;
+    var dp=Math.round(done/total*s.pages); donePagesTotal+=dp;
+    summary.push({s:s,done:done,total:total,dp:dp,left:s.pages-dp});
+    var sec=document.getElementById(s.id); if(!sec) return;
+    sec.querySelector('[data-role="subjstat"]').textContent="শেষ "+bn(dp)+" · বাকি "+bn(s.pages-dp)+" পৃষ্ঠা · টপিক "+bn(done)+"/"+bn(total);
+    sec.querySelector('[data-role="subjbar"] i').style.width=(total?done/total*100:0)+"%";
+    var f=filters[s.id]||"all";
+    sec.querySelectorAll("li[data-k]").forEach(function(li){
+      var isDone=!!state[li.dataset.k];
+      li.classList.toggle("done",isDone);
+      li.classList.toggle("hidden",(f==="done"&&!isDone)||(f==="left"&&isDone));
+    });
+  });
+  document.getElementById("stPages").textContent=bn(donePagesTotal)+" / "+bn(3570);
+  document.getElementById("stPagesBar").style.width=(donePagesTotal/3570*100)+"%";
+  document.getElementById("stTopics").textContent=bn(doneTopics)+" / "+bn(totalTopics);
+  document.getElementById("stTopicsBar").style.width=(totalTopics?doneTopics/totalTopics*100:0)+"%";
+  var pct=Math.round(donePagesTotal/3570*100);
+  document.getElementById("stPct").textContent=bn(pct)+"%";
+  document.getElementById("stPctBar").style.width=pct+"%";
+  var sl=document.getElementById("summaryList"); sl.innerHTML="";
+  summary.forEach(function(r){
+    var d=document.createElement("div"); d.style.cssText="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:.92rem";
+    d.innerHTML='<span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+r.s.hex+';margin-right:7px"></i>'+r.s.name+'</span><span style="color:var(--muted)">শেষ '+bn(r.dp)+' · বাকি '+bn(r.left)+'</span>';
+    sl.appendChild(d);
+  });
+  // daily target recalculation
+  var now=new Date(); var end=new Date(2027,2,19);
+  var days=Math.max(1,Math.ceil((end-now)/86400000));
+  document.getElementById("stDays").textContent=bn(days);
+  var left=3570-donePagesTotal;
+  document.getElementById("dailyPages").textContent=bn(Math.max(0,Math.ceil(left/days)))+" পৃষ্ঠা";
+}
+
+var loggedPages=0, loggedHours=0;
+document.getElementById("logBtn").onclick=function(){
+  var p=parseFloat(document.getElementById("logPages").value)||0;
+  var h=parseFloat(document.getElementById("logHours").value)||0;
+  loggedPages+=p; loggedHours+=h;
+  document.getElementById("logMsg").textContent="আজ মোট: "+bn(loggedPages)+" পৃষ্ঠা · "+bn(loggedHours)+" ঘণ্টা (লক্ষ্য ৬ ঘণ্টা)"+(loggedHours>=6?" — আজকের সময়ের লক্ষ্য পূরণ হয়েছে।":"");
+};
+
+render();
+</script>
+</body>
+</html>
