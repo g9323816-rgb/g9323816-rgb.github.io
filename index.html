@@ -118,6 +118,17 @@ details.subj>summary::-webkit-details-marker{display:none}
   <div id="splitList"></div>
 </section>
 
+<section class="card">
+  <h2>Backup</h2>
+  <div class="mut">মাঝে মাঝে backup নিয়ে রাখলে browser-এর data মুছে গেলেও পুরো হিসাব আবার ফিরিয়ে আনা যাবে।</div>
+  <div class="row" style="margin-top:9px">
+    <button class="primary" id="bkOut">Backup download করো</button>
+    <button id="bkBtn">Backup ফিরিয়ে আনো</button>
+    <input type="file" id="bkIn" accept=".json,application/json" class="hidden">
+    <span class="mut" id="bkMsg"></span>
+  </div>
+</section>
+
 <main id="subjects"></main>
 
 <div class="foot">টিক দিলেই সেভ হয়ে যায় — ইন্টারনেট লাগবে না।<br>বাংলা ২য় ও English একদম বেসিক থেকে সাজানো।</div>
@@ -266,7 +277,33 @@ $("tStop").addEventListener("click", function(){
   clearInterval(tRun); tRun = null;
   const mins = Math.round(tSec/60);
   if(mins > 0){ const d = todayStr(); const L = S.logs[d] || {p:0, m:0, s:{}}; L.m += mins; L.s = L.s || {}; const sid = subjSel.value; L.s[sid] = (L.s[sid]||0) + mins; S.logs[d] = L; save(); }
-  tSec = 0; tDraw(); render();
+  tSec = 0; // backup / restore
+$("bkOut").addEventListener("click", function(){
+  const blob = new Blob([JSON.stringify(S)], {type: "application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "porar-routine-backup.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  $("bkMsg").textContent = "Backup download হয়েছে — ফাইলটা যত্নে রাখো।";
+});
+$("bkBtn").addEventListener("click", function(){ $("bkIn").click(); });
+$("bkIn").addEventListener("change", function(){
+  const f = this.files && this.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = function(){
+    try{
+      const p = JSON.parse(r.result);
+      if(!p || typeof p.done !== "object" || typeof p.logs !== "object") throw new Error("bad");
+      S = p; save(); $("dlInput").value = S.deadline; render();
+      $("bkMsg").textContent = "Backup ফিরিয়ে আনা হয়েছে — সব হিসাব আগের মতো।";
+    }catch(e){ $("bkMsg").textContent = "এই ফাইলটা ঠিক backup না — আবার চেষ্টা করো।"; }
+  };
+  r.readAsText(f);
+  this.value = "";
+});
+
+tDraw(); render();
 });
 
 // daily log
